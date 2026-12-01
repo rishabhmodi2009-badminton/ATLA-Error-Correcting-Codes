@@ -37,7 +37,7 @@ Then open http://localhost:8000 in a browser.
 - `assets/js/theme.js`: the light/dark theme button
 - `assets/css/style.css`: all styles
 - `assets/fonts/`: Latin Modern (see `LICENSE-LatinModern.txt`)
-- `tools/pages/`: the body of each page. `python3 tools/build.py` adds the shared header and footer and writes the `.html` files at the top level, so edit the page bodies there, then rebuild.
+- `tools/pages/`: the body of each page. `python3 tools/build.py` adds the shared header and footer and writes the `.html` files at the top level, so edit the page bodies there, then rebuild. When you change `style.css` or `theme.js`, bump the `?v=` number in `tools/build.py` so browsers load the new file.
 - `tools/tests/`: browser tests (Python Playwright) and answer checks (`node tools/tests/verify_answers.mjs`)
 
 ## Credits

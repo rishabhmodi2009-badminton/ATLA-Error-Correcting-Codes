@@ -11,9 +11,9 @@ PAGES = {
  'answers.html': ('Answer key | Hamming Codes', 'Worked answers for the Error-Correcting Codes notes packet.', 'answers.js'),
 }
 ROLE = lambda k: 'z' if k==0 else 'p' if k in (1,2,4,8) else 'd'
-LOGO = '<svg viewBox="0 0 26 26" aria-hidden="true" class="logo"><g>' + ''.join(
-  f'<rect x="{1+(k%4)*6.25}" y="{1+(k//4)*6.25}" width="5.25" height="5.25" rx="1.3" class="lg-{ROLE(k)}"/>' for k in range(16)) + '</g></svg>'
 FAVCOL = {'z':'#b97d00','p':'#138a62','d':'#c3cad8'}
+LOGO = '<svg viewBox="0 0 26 26" aria-hidden="true" class="logo"><g>' + ''.join(
+  f'<rect x="{1+(k%4)*6.25}" y="{1+(k//4)*6.25}" width="5.25" height="5.25" rx="1.3" class="lg-{ROLE(k)}" fill="{FAVCOL[ROLE(k)]}"/>' for k in range(16)) + '</g></svg>'
 FAV = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26"><g>' + ''.join(
   f'<rect x="{1+(k%4)*6.25}" y="{1+(k//4)*6.25}" width="5.25" height="5.25" rx="1.3" fill="{FAVCOL[ROLE(k)]}"/>' for k in range(16)) + '</g></svg>'
 TOGGLE = '''<button class="theme-toggle" type="button" aria-label="Switch theme">
@@ -36,8 +36,8 @@ def page(fname, body):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/theme.js" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
+  <script src="assets/js/theme.js?v=2" defer></script>
   <script type="module" src="assets/js/{js}"></script>
 </head>
 <body>
