@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Encoder | Hamming Codes</title>
+  <meta name="description" content="Turn 11 message bits into a 16-bit Hamming block, send it through noise, and decode it.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="module" src="assets/js/encoder.js"></script>
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="index.html"><svg viewBox="0 0 26 26" aria-hidden="true"><g><rect x="1.0" y="1.0" width="5.25" height="5.25" rx="1.3" fill="#b97d00"/><rect x="7.25" y="1.0" width="5.25" height="5.25" rx="1.3" fill="#138a62"/><rect x="13.5" y="1.0" width="5.25" height="5.25" rx="1.3" fill="#138a62"/><rect x="19.75" y="1.0" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="1.0" y="7.25" width="5.25" height="5.25" rx="1.3" fill="#138a62"/><rect x="7.25" y="7.25" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="13.5" y="7.25" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="19.75" y="7.25" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="1.0" y="13.5" width="5.25" height="5.25" rx="1.3" fill="#138a62"/><rect x="7.25" y="13.5" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="13.5" y="13.5" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="19.75" y="13.5" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="1.0" y="19.75" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="7.25" y="19.75" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="13.5" y="19.75" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="19.75" y="19.75" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/></g></svg><span>Hamming Codes</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="learn.html">Learn</a>
+        <a href="playground.html">Playground</a>
+        <a href="encoder.html" aria-current="page">Encoder</a>
+        <a href="practice.html">Practice</a>
+        <a href="answers.html">Answer key</a>
+      </nav>
+    </div>
+  </header>
+<main>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Encoder</h1>
+      <p>Play the sender. Pick 11 message bits, add the parity bits one at a time, send the block through some noise, and watch the receiver decode it.</p>
+    </header>
+
+    <div class="stack">
+      <section class="panel" aria-labelledby="s1-title">
+        <span class="step-tag">Step 1</span>
+        <h2 id="s1-title">Choose 11 message bits</h2>
+        <p class="panel-note">Tap a bit to switch it between 0 and 1. The small number shows where that bit goes in the 16-bit block.</p>
+        <div class="msg-bits" id="msg-bits" role="group" aria-label="Message bits"></div>
+        <p class="msg-line" id="msg-line"></p>
+        <div class="btn-row">
+          <button type="button" class="btn quiet" id="msg-random">Random message</button>
+          <button type="button" class="btn quiet" id="msg-notes">Use the notes packet message</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="s2-title">
+        <span class="step-tag">Step 2</span>
+        <h2 id="s2-title">Build the block</h2>
+        <p class="panel-note">The message bits go into every spot that is not a power of 2. Each parity bit is then set so the question it belongs to counts an even number of 1s. Bit 0 goes last because it checks the whole block. Hover over a step to see the bits it checks.</p>
+        <div class="split">
+          <div>
+            <div id="enc-grid"></div>
+            <div class="legend" aria-hidden="true">
+              <span><i class="parity"></i>Parity bit</span>
+              <span><i class="zero"></i>Bit 0</span>
+              <span><i class="check"></i>Bits this step checks</span>
+            </div>
+          </div>
+          <div>
+            <ol class="steps" id="enc-steps"></ol>
+            <div class="btn-row board-tools">
+              <button type="button" class="btn" id="step-next">Next step</button>
+              <button type="button" class="btn quiet" id="step-all">Show all</button>
+              <button type="button" class="btn quiet" id="step-reset">Start over</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="s3-title">
+        <span class="step-tag">Step 3</span>
+        <h2 id="s3-title">Send it through noise</h2>
+        <div id="s3-locked" class="locked-note"><p>Finish building the block in step 2 first.</p><button type="button" class="btn quiet" id="s3-all">Show all steps</button></div>
+        <div id="s3-body" hidden>
+          <p class="panel-note">This is what arrives. Pick some noise, or tap bits yourself to flip them.</p>
+          <div class="split">
+            <div>
+              <div id="rx-grid"></div>
+              <div class="legend" aria-hidden="true">
+                <span><i class="flip"></i>Flipped by noise</span>
+                <span><i class="err"></i>Where the receiver points</span>
+              </div>
+            </div>
+            <div>
+              <div class="btn-row">
+                <button type="button" class="btn quiet" data-noise="0">No noise</button>
+                <button type="button" class="btn quiet" data-noise="1">1 random flip</button>
+                <button type="button" class="btn quiet" data-noise="2">2 random flips</button>
+                <button type="button" class="btn quiet" data-noise="3">3 random flips</button>
+              </div>
+              <p class="note-line" id="rx-note" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="s4-title">
+        <span class="step-tag">Step 4</span>
+        <h2 id="s4-title">Decode</h2>
+        <div id="s4-locked" class="locked-note"><p>The receiver is waiting for a block.</p></div>
+        <div id="s4-body" class="decode" hidden>
+          <div class="verdict" id="dec-verdict" aria-live="polite"></div>
+          <div class="decode-row">
+            <div>
+              <h3>Hv mod 2</h3>
+              <div class="vec-line" id="dec-hv"></div>
+            </div>
+            <div>
+              <h3 id="dec-fixed-title">After the fix</h3>
+              <div id="dec-grid"></div>
+            </div>
+          </div>
+          <div>
+            <h3>Message check</h3>
+            <div class="cmp-table" id="dec-cmp"></div>
+            <p class="note-line" id="dec-note"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="word-title">
+        <h2 id="word-title">Send a word</h2>
+        <p class="panel-note">Real messages are longer than 11 bits. Each character becomes 8 bits (its ASCII code), the bits are cut into 11-bit chunks, and the last chunk is padded with 0s. Every chunk becomes its own 16-bit block, and the noise hits each block separately.</p>
+        <form class="word-form" id="word-form">
+          <div class="field">
+            <label for="word-in">Your word</label>
+            <input type="text" id="word-in" class="wide-in" value="HELLO" maxlength="16" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="field">
+            <span id="noise-lbl">Noise per block</span>
+            <div class="q-tabs" role="group" aria-labelledby="noise-lbl" id="word-noise">
+              <button type="button" data-n="0" aria-pressed="false">0 flips</button>
+              <button type="button" data-n="1" aria-pressed="true">1 flip</button>
+              <button type="button" data-n="2" aria-pressed="false">2 flips</button>
+            </div>
+          </div>
+          <button type="submit" class="btn">Send</button>
+        </form>
+        <div class="word-out" id="word-out" aria-live="polite"></div>
+        <div class="legend" id="word-legend" aria-hidden="true" hidden>
+          <span><i class="red-txt"></i>Wrong character</span>
+          <span><i class="amber-txt"></i>Two errors in its block: detected, needs resending</span>
+          <span><i class="noise"></i>Bit flipped by noise</span>
+        </div>
+        <div class="blocks" id="word-blocks"></div>
+        <p class="note-line" id="word-note"></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <p>Made by Vihaan, Rishabh and HJ for the Advanced Topics: Linear Algebra masterclass. The idea of the 4 questions follows 3Blue1Brown's <a href="https://www.youtube.com/watch?v=X8jsijhllIA">How to send a self-correcting message (Hamming codes)</a>.</p>
+      <p><a href="answers.html">Notes packet answer key</a></p>
+    </div>
+  </footer>
+</body>
+</html>

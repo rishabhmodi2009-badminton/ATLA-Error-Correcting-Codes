@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice | Hamming Codes</title>
+  <meta name="description" content="Auto-checked Hamming code practice problems: find the error, encode, Hv, and more.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="module" src="assets/js/practice.js"></script>
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="index.html"><svg viewBox="0 0 26 26" aria-hidden="true"><g><rect x="1.0" y="1.0" width="5.25" height="5.25" rx="1.3" fill="#b97d00"/><rect x="7.25" y="1.0" width="5.25" height="5.25" rx="1.3" fill="#138a62"/><rect x="13.5" y="1.0" width="5.25" height="5.25" rx="1.3" fill="#138a62"/><rect x="19.75" y="1.0" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="1.0" y="7.25" width="5.25" height="5.25" rx="1.3" fill="#138a62"/><rect x="7.25" y="7.25" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="13.5" y="7.25" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="19.75" y="7.25" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="1.0" y="13.5" width="5.25" height="5.25" rx="1.3" fill="#138a62"/><rect x="7.25" y="13.5" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="13.5" y="13.5" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="19.75" y="13.5" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="1.0" y="19.75" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="7.25" y="19.75" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="13.5" y="19.75" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="19.75" y="19.75" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/></g></svg><span>Hamming Codes</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="learn.html">Learn</a>
+        <a href="playground.html">Playground</a>
+        <a href="encoder.html">Encoder</a>
+        <a href="practice.html" aria-current="page">Practice</a>
+        <a href="answers.html">Answer key</a>
+      </nav>
+    </div>
+  </header>
+<main>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Practice</h1>
+      <p>Pick a problem type and go. Every problem checks itself and explains the answer step by step, and new problems never run out.</p>
+    </header>
+
+    <section class="panel" aria-label="Practice problems">
+      <div class="practice-head">
+        <div class="q-tabs" role="group" aria-label="Problem type" id="types">
+          <button type="button" data-type="find" aria-pressed="false">Find the error</button>
+          <button type="button" data-type="sender" aria-pressed="false">Be the sender</button>
+          <button type="button" data-type="count" aria-pressed="false">0, 1 or 2 errors?</button>
+          <button type="button" data-type="hv" aria-pressed="false">Compute Hv</button>
+          <button type="button" data-type="pattern" aria-pressed="false">Parity bit pattern</button>
+          <button type="button" data-type="binary" aria-pressed="false">Binary</button>
+        </div>
+        <p class="score" id="score" aria-live="polite"></p>
+      </div>
+
+      <div class="prob section-gap">
+        <div class="prob-visual" id="prob-visual"></div>
+        <div>
+          <h2 class="h3-size" id="prob-title"></h2>
+          <p class="ask" id="prob-ask"></p>
+          <div id="prob-inputs"></div>
+          <div class="btn-row">
+            <button type="button" class="btn" id="btn-check">Check</button>
+            <button type="button" class="btn quiet" id="btn-show">Show answer</button>
+            <button type="button" class="btn quiet" id="btn-new">New problem</button>
+          </div>
+          <div class="feedback" id="feedback" aria-live="polite" hidden></div>
+        </div>
+      </div>
+    </section>
+    <p class="note-line">Only your first check on each problem counts toward the score. The score resets when you leave the page.</p>
+  </div>
+</main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <p>Made by Vihaan, Rishabh and HJ for the Advanced Topics: Linear Algebra masterclass. The idea of the 4 questions follows 3Blue1Brown's <a href="https://www.youtube.com/watch?v=X8jsijhllIA">How to send a self-correcting message (Hamming codes)</a>.</p>
+      <p><a href="answers.html">Notes packet answer key</a></p>
+    </div>
+  </footer>
+</body>
+</html>

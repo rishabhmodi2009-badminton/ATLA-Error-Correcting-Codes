@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Playground | Hamming Codes</title>
+  <meta name="description" content="Flip bits in a 16-bit block and watch the parity checks and Hv update live.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="module" src="assets/js/playground.js"></script>
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="index.html"><svg viewBox="0 0 26 26" aria-hidden="true"><g><rect x="1.0" y="1.0" width="5.25" height="5.25" rx="1.3" fill="#b97d00"/><rect x="7.25" y="1.0" width="5.25" height="5.25" rx="1.3" fill="#138a62"/><rect x="13.5" y="1.0" width="5.25" height="5.25" rx="1.3" fill="#138a62"/><rect x="19.75" y="1.0" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="1.0" y="7.25" width="5.25" height="5.25" rx="1.3" fill="#138a62"/><rect x="7.25" y="7.25" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="13.5" y="7.25" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="19.75" y="7.25" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="1.0" y="13.5" width="5.25" height="5.25" rx="1.3" fill="#138a62"/><rect x="7.25" y="13.5" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="13.5" y="13.5" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="19.75" y="13.5" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="1.0" y="19.75" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="7.25" y="19.75" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="13.5" y="19.75" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="19.75" y="19.75" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/></g></svg><span>Hamming Codes</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="learn.html">Learn</a>
+        <a href="playground.html" aria-current="page">Playground</a>
+        <a href="encoder.html">Encoder</a>
+        <a href="practice.html">Practice</a>
+        <a href="answers.html">Answer key</a>
+      </nav>
+    </div>
+  </header>
+<main>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Playground</h1>
+      <p>Start from a valid block, then play the part of the noise. Flip one bit, two bits, or more, and see when the receiver gets it right and when it gets fooled.</p>
+    </header>
+
+    <section class="panel" aria-label="Bit grid and receiver checks">
+      <div class="split">
+        <div>
+          <div id="pg-grid"></div>
+          <div class="legend" aria-hidden="true">
+            <span><i class="parity"></i>Parity bit</span>
+            <span><i class="zero"></i>Bit 0</span>
+            <span><i class="check"></i>Checked by the question you picked</span>
+            <span><i class="flip"></i>You flipped it</span>
+            <span><i class="err"></i>Where the receiver points</span>
+          </div>
+          <div class="btn-row board-tools">
+            <button type="button" class="btn" id="pg-new">New valid block</button>
+            <button type="button" class="btn quiet" id="pg-random">Flip a random bit</button>
+            <button type="button" class="btn quiet" id="pg-undo">Undo my flips</button>
+          </div>
+        </div>
+        <div>
+          <h2 class="h3-size">What the receiver sees</h2>
+          <p class="panel-note">Each question counts the 1s in its bits. An odd count means it fails.</p>
+          <div id="pg-checks"></div>
+          <div class="verdict" id="pg-verdict" aria-live="polite"></div>
+          <p class="flips-note" id="pg-flips" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel section-gap" aria-labelledby="hv-title">
+      <h2 id="hv-title">The same checks as one matrix product</h2>
+      <p class="panel-note">Each row of <span class="m">H</span> is one question: a 1 means that question checks that bit. Multiply <span class="m">H</span> by the received block <span class="m">v</span>, take each answer mod 2, and read the result top to bottom as a binary number.</p>
+      <div id="pg-hv"></div>
+    </section>
+  </div>
+</main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <p>Made by Vihaan, Rishabh and HJ for the Advanced Topics: Linear Algebra masterclass. The idea of the 4 questions follows 3Blue1Brown's <a href="https://www.youtube.com/watch?v=X8jsijhllIA">How to send a self-correcting message (Hamming codes)</a>.</p>
+      <p><a href="answers.html">Notes packet answer key</a></p>
+    </div>
+  </footer>
+</body>
+</html>

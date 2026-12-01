@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hamming Codes: flip a bit, find the error</title>
+  <meta name="description" content="Interactive study site for Hamming codes and the parity-check matrix, made for an Advanced Topics: Linear Algebra masterclass.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="module" src="assets/js/home.js"></script>
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="index.html"><svg viewBox="0 0 26 26" aria-hidden="true"><g><rect x="1.0" y="1.0" width="5.25" height="5.25" rx="1.3" fill="#b97d00"/><rect x="7.25" y="1.0" width="5.25" height="5.25" rx="1.3" fill="#138a62"/><rect x="13.5" y="1.0" width="5.25" height="5.25" rx="1.3" fill="#138a62"/><rect x="19.75" y="1.0" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="1.0" y="7.25" width="5.25" height="5.25" rx="1.3" fill="#138a62"/><rect x="7.25" y="7.25" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="13.5" y="7.25" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="19.75" y="7.25" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="1.0" y="13.5" width="5.25" height="5.25" rx="1.3" fill="#138a62"/><rect x="7.25" y="13.5" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="13.5" y="13.5" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="19.75" y="13.5" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="1.0" y="19.75" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="7.25" y="19.75" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="13.5" y="19.75" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/><rect x="19.75" y="19.75" width="5.25" height="5.25" rx="1.3" fill="#c3cad8"/></g></svg><span>Hamming Codes</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="learn.html">Learn</a>
+        <a href="playground.html">Playground</a>
+        <a href="encoder.html">Encoder</a>
+        <a href="practice.html">Practice</a>
+        <a href="answers.html">Answer key</a>
+      </nav>
+    </div>
+  </header>
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">Flip any bit. Four questions will find it.</h1>
+        <p class="lede">A Hamming code hides a few parity bits inside each block, so the receiver can find and fix a flipped bit on its own, without asking for the block again.</p>
+        <div class="btn-row">
+          <a class="btn" href="practice.html">Start practicing</a>
+          <a class="btn quiet" href="learn.html">Review the lesson</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-board">
+          <div id="hero-grid"></div>
+          <div class="side" id="hero-checks"></div>
+        </div>
+        <div class="verdict" id="hero-verdict" aria-live="polite"></div>
+        <p class="hero-hint">Tap a bit to flip it, like noise would. Hover over a question, or tap it, to see which bits it checks.</p>
+      </div>
+    </section>
+
+    <section class="path" aria-labelledby="path-title">
+      <h2 id="path-title">How to use this site</h2>
+      <p>Go in order the first time. Before a quiz, jump straight to Practice.</p>
+      <ol>
+        <li><a href="learn.html"><h3>Learn</h3><p>The whole lesson on one page, from parity checks to the matrix <span class="m">H</span>.</p></a></li>
+        <li><a href="playground.html"><h3>Playground</h3><p>Flip bits in a 16-bit block and watch the four questions and <span class="m">Hv</span> react.</p></a></li>
+        <li><a href="encoder.html"><h3>Encoder</h3><p>Build a block from 11 message bits, send it through noise, then decode it.</p></a></li>
+        <li><a href="practice.html"><h3>Practice</h3><p>Endless problems that check themselves and explain every answer.</p></a></li>
+        <li><a href="answers.html"><h3>Answer key</h3><p>Worked answers for every question in the notes packet.</p></a></li>
+      </ol>
+    </section>
+  </div>
+</main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <p>Made by Vihaan, Rishabh and HJ for the Advanced Topics: Linear Algebra masterclass. The idea of the 4 questions follows 3Blue1Brown's <a href="https://www.youtube.com/watch?v=X8jsijhllIA">How to send a self-correcting message (Hamming codes)</a>.</p>
+      <p><a href="answers.html">Notes packet answer key</a></p>
+    </div>
+  </footer>
+</body>
+</html>
