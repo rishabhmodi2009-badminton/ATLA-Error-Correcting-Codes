@@ -1,0 +1,34 @@
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">Flip any bit. Four questions will find it.</h1>
+        <p class="lede">A Hamming code hides a few parity bits inside each block, so the receiver can find and fix a flipped bit on its own, without asking for the block again.</p>
+        <div class="btn-row">
+          <a class="btn" href="practice.html">Start practicing</a>
+          <a class="btn quiet" href="learn.html">Review the lesson</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-board">
+          <div id="hero-grid"></div>
+          <div class="side" id="hero-checks"></div>
+        </div>
+        <div class="verdict" id="hero-verdict" aria-live="polite"></div>
+        <p class="hero-hint">Tap a bit to flip it, like noise would. Hover over a question, or tap it, to see which bits it checks.</p>
+      </div>
+    </section>
+
+    <section class="path" aria-labelledby="path-title">
+      <h2 id="path-title">How to use this site</h2>
+      <p>Go in order the first time. Before a quiz, jump straight to Practice.</p>
+      <ol>
+        <li><a href="learn.html"><h3>Learn</h3><p>The whole lesson on one page, from parity checks to the matrix <span class="m">H</span>.</p></a></li>
+        <li><a href="playground.html"><h3>Playground</h3><p>Flip bits in a 16-bit block and watch the four questions and <span class="m">Hv</span> react.</p></a></li>
+        <li><a href="encoder.html"><h3>Encoder</h3><p>Build a block from 11 message bits, send it through noise, then decode it.</p></a></li>
+        <li><a href="practice.html"><h3>Practice</h3><p>Endless problems that check themselves and explain every answer.</p></a></li>
+        <li><a href="answers.html"><h3>Answer key</h3><p>Worked answers for every question in the notes packet.</p></a></li>
+      </ol>
+    </section>
+  </div>
+</main>

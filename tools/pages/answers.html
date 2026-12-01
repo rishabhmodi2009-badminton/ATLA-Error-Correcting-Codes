@@ -1,0 +1,268 @@
+<main>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Answer key</h1>
+      <p>Worked answers for the Error-Correcting Codes notes packet, by part and question number.</p>
+      <p class="kicker-note">These answers match the current notes packet. Columns and rows count from 0: the left column is column 0 and the top row is row 0.</p>
+    </header>
+
+    <div class="doc">
+      <nav class="toc" aria-label="Parts of the notes">
+        <p>Parts</p>
+        <ol>
+          <li><a href="#part1">Part 1: Finding the error</a>
+            <ol>
+              <li><a href="#p1-parity">Parity checks</a></li>
+              <li><a href="#p1-block">The 16-bit block</a></li>
+              <li><a href="#p1-practice">Practice</a></li>
+            </ol>
+          </li>
+          <li><a href="#part2">Part 2: Scaling up and a slight complication</a></li>
+          <li><a href="#part3">Part 3: Let's talk linear algebra</a>
+            <ol>
+              <li><a href="#p3-practice">Practice</a></li>
+              <li><a href="#p3-further">Going further</a></li>
+            </ol>
+          </li>
+        </ol>
+      </nav>
+
+      <div class="prose">
+        <!-- ============ PART 1 ============ -->
+        <section id="part1" aria-labelledby="part1-h">
+          <h2 id="part1-h">Part 1: Finding the error</h2>
+
+          <h3 id="p1-parity">Parity checks</h3>
+          <div class="ak-q">
+            <span class="ak-n">1</span>
+            <div>
+              <p class="ask">The block is 7 message bits, 1 1 0 1 0 1 1, plus a parity bit marked ?. What should the parity bit be?</p>
+              <p class="ans">The sender sets the parity bit so the whole block has an even number of 1s. The message has <b>5 ones</b>, which is odd, so the parity bit is <b>1</b>. That makes 6 ones in total.</p>
+              <div class="ak-fig" data-fig="p1-1"></div>
+            </div>
+          </div>
+          <div class="ak-q">
+            <span class="ak-n">2</span>
+            <div>
+              <p class="ask">The receiver counts an odd number of 1s. What does it know?</p>
+              <p class="ans">It knows <b>an error happened</b> (an odd number of bits flipped), but <b>not which bit</b> it was.</p>
+            </div>
+          </div>
+          <div class="ak-q">
+            <span class="ak-n">3</span>
+            <div>
+              <p class="ask">What happens if two bits flip?</p>
+              <p class="ans">The two flips make the count <b>even again</b>, so the check passes and the errors <b>go unnoticed</b>.</p>
+            </div>
+          </div>
+          <div class="ak-box">
+            <p class="box-title">Parity check box</p>
+            <p>A parity bit makes the number of 1s in the bits it checks <span class="fill">even</span>. If the receiver counts an <span class="fill">odd</span> number of 1s, it knows an error happened, but not <span class="fill">where</span> (which bit) it is.</p>
+          </div>
+
+          <h3 id="p1-block">The 16-bit block and Hamming's 4 questions</h3>
+          <p>Positions 1, 2, 4 and 8 are all <span class="fill">powers of 2</span>. Those are the parity bits.</p>
+          <div class="table-scroll">
+            <table class="data">
+              <thead><tr><th scope="col">Question</th><th scope="col">Part of the grid</th><th scope="col">Bits it checks</th><th scope="col">Parity bit</th></tr></thead>
+              <tbody>
+                <tr><td>Q1</td><td>odd columns</td><td>1, 3, 5, 7, 9, 11, 13, 15</td><td>1 (given)</td></tr>
+                <tr><td>Q2</td><td>right half</td><td><span class="fill">2, 3, 6, 7, 10, 11, 14, 15</span></td><td><span class="fill">2</span></td></tr>
+                <tr><td>Q3</td><td>odd rows</td><td><span class="fill">4, 5, 6, 7, 12, 13, 14, 15</span></td><td><span class="fill">4</span></td></tr>
+                <tr><td>Q4</td><td>bottom half</td><td><span class="fill">8 to 15</span></td><td><span class="fill">8</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="qfig" data-fig="questions"></div>
+          <div class="ak-q">
+            <span class="ak-n">4</span>
+            <div>
+              <p class="ask">Q2 and Q4 fail. Q1 and Q3 pass. Where is the error?</p>
+              <p class="ans">Q1 passes and Q2 fails, so the error is in <b>column 2</b>. Q3 passes and Q4 fails, so it is in <b>row 2</b>. Row 2, column 2 is <b>bit 10</b> (4 × 2 + 2 = 10).</p>
+              <div class="ak-fig" data-fig="p1-4"></div>
+            </div>
+          </div>
+          <div class="ak-box">
+            <p class="box-title">Hamming's 4 questions box</p>
+            <p>Q1 and Q2 find the <span class="fill">column</span>. Q3 and Q4 find the <span class="fill">row</span>. Then <span class="fill">fix</span> (flip) that bit.</p>
+          </div>
+
+          <h3 id="p1-practice">Practice</h3>
+          <div class="ak-q">
+            <span class="ak-n">5</span>
+            <div>
+              <p class="ask">Q1 and Q3 fail. Q2 and Q4 pass. Where is the error?</p>
+              <p class="ans">Q1 fails and Q2 passes, so <b>column 1</b>. Q3 fails and Q4 passes, so <b>row 1</b>. Row 1, column 1 is <b>bit 5</b> (4 × 1 + 1 = 5).</p>
+              <div class="ak-fig" data-fig="p1-5"></div>
+            </div>
+          </div>
+          <div class="ak-q">
+            <span class="ak-n">6</span>
+            <div>
+              <p class="ask">Find the error in the block 0010 1011 1010 1110.</p>
+              <div class="ans" data-fig="p1-6-text"></div>
+              <div class="ak-fig split-fig" data-fig="p1-6"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ PART 2 ============ -->
+        <section id="part2" aria-labelledby="part2-h">
+          <h2 id="part2-h">Part 2: Scaling up and a slight complication</h2>
+          <div class="ak-q">
+            <span class="ak-n">1</span>
+            <div>
+              <p class="ask">How many parity bits does a 256-bit block need? What share of the block is redundancy?</p>
+              <p class="ans">256 = 2<sup>8</sup>, so it needs <b>8 parity bits</b> (8 questions). Adding bit 0 makes 9 redundant bits: 9/256 is about <b>3.5%</b>, compared with 66.7% for sending 3 copies.</p>
+            </div>
+          </div>
+          <div class="ak-q">
+            <span class="ak-n">2</span>
+            <div>
+              <p class="ask">Which bits does parity bit 4 check? Is that one of the 4 questions?</p>
+              <p class="ans">Check 4, skip 4, repeat: <b>4, 5, 6, 7, 12, 13, 14, 15</b>. <b>Yes</b>, it is the same as Q3, the odd rows.</p>
+              <div class="ak-fig strips" data-fig="p2-2"></div>
+            </div>
+          </div>
+          <div class="ak-q">
+            <span class="ak-n">3</span>
+            <div>
+              <p class="ask">In a 32-bit block, which bits do parity bit 16 and parity bit 8 check?</p>
+              <p class="ans">Parity bit 16 checks <b>16 to 31</b> (check 16). Parity bit 8 checks <b>8 to 15 and 24 to 31</b> (check 8, skip 8, check 8).</p>
+              <div class="ak-fig strips" data-fig="p2-3"></div>
+            </div>
+          </div>
+
+          <h3>The complication</h3>
+          <p>4 questions give 2<sup>4</sup> = <span class="fill">16</span> possible outcomes. There are 17 possibilities, though: an error at one of the 16 bits, and the 17th possibility, <span class="fill">no error at all</span>.</p>
+          <div class="ak-q">
+            <span class="ak-n">4</span>
+            <div>
+              <p class="ask">The block 1101 0100 1101 1011 is shown with bit 0 as ?. What should bit 0 be?</p>
+              <p class="ans">Bits 1 to 15 contain <b>9 ones</b>, which is odd. Bit 0 checks the whole block, so the sender sets bit 0 = <b>1</b> to make the whole block even (10 ones).</p>
+              <div class="ak-fig" data-fig="p2-4"></div>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="data">
+              <thead><tr><th scope="col">Whole block</th><th scope="col">4 questions</th><th scope="col">What happened</th><th scope="col">What to do</th></tr></thead>
+              <tbody>
+                <tr><td>Even</td><td>All pass</td><td><span class="fill">No error</span></td><td>Nothing</td></tr>
+                <tr><td>Odd</td><td>Some fail</td><td><span class="fill">One error</span></td><td><span class="fill">Flip the bit the questions point to</span></td></tr>
+                <tr><td>Odd</td><td>All pass</td><td><span class="fill">Bit 0 itself flipped</span></td><td>Flip bit 0</td></tr>
+                <tr><td>Even</td><td>Some fail</td><td><span class="fill">Two errors</span></td><td><span class="fill">Detected, but can't be fixed</span>: ask for the block again</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Groups discuss</h3>
+          <p>With two flips, the whole-block parity is <b>even again</b>, because the two flips cancel out. The 4 questions still fail, but they point to the XOR of the two positions: the bits where their binary forms differ. That is usually a <b>third bit that was correct</b>. For example, flips at 3 (0011) and 5 (0101) point to 6 (0110). Flipping bit 6 would make <b>3 errors</b>, so the receiver must not try to fix the block.</p>
+          <p class="small muted">The one exception is when one of the flips is bit 0. Then the questions point to the other flip. The receiver can't tell this case apart, so it still asks for the block again.</p>
+          <div class="ak-box">
+            <p class="box-title">Extended Hamming code box</p>
+            <p>It can fix any <span class="fill">one</span> (single) error and detect <span class="fill">two</span> errors, but it cannot <span class="fill">fix</span> them.</p>
+          </div>
+
+          <div class="ak-q">
+            <span class="ak-n">5</span>
+            <div>
+              <p class="ask">Encode the message 00110001110.</p>
+              <p class="ans">Answer: <b class="m up" style="letter-spacing:.04em">0010 1011 1000 1110</b></p>
+              <p class="ans muted">Put the 11 message bits into positions 3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15. Then set each parity bit so its question counts an even number of 1s, and set bit 0 last.</p>
+              <div data-fig="p2-5-table"></div>
+              <div class="ak-fig" data-fig="p2-5"></div>
+            </div>
+          </div>
+          <div class="ak-q">
+            <span class="ak-n">6</span>
+            <div>
+              <p class="ask">The receiver gets 1111 0001 1010 0010. What should it conclude?</p>
+              <div class="ans" data-fig="p2-6-text"></div>
+              <div class="ak-fig split-fig" data-fig="p2-6"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ PART 3 ============ -->
+        <section id="part3" aria-labelledby="part3-h">
+          <h2 id="part3-h">Part 3: Let's talk linear algebra</h2>
+
+          <h3>Binary recap</h3>
+          <p>Place values are 8, 4, 2, 1. So 6 = 4 + 2 = <span class="fill">0110</span>, 10 = 8 + 2 = <span class="fill">1010</span>, 13 = 8 + 4 + 1 = <span class="fill">1101</span>, and 1010 = 8 + 2 = <span class="fill">10</span>.</p>
+
+          <div class="ak-q">
+            <span class="ak-n">1</span>
+            <div>
+              <p class="ask">Fill in the rows of <span class="m">H</span>, one question per row.</p>
+              <div class="ans" data-fig="p3-1-text"></div>
+              <div class="ak-fig" data-fig="p3-1"></div>
+            </div>
+          </div>
+          <div class="ak-q">
+            <span class="ak-n">2</span>
+            <div>
+              <p class="ask">What are column 10 and column 13 of <span class="m">H</span>? What do you notice?</p>
+              <p class="ans">Read top to bottom, column 10 is <b>1010</b> and column 13 is <b>1101</b>. <b>Every column of <span class="m">H</span> is its own position written in binary.</b></p>
+              <div class="ak-fig" data-fig="p3-2"></div>
+            </div>
+          </div>
+          <div class="ak-box">
+            <p class="box-title">What the vector means box</p>
+            <p>Read top to bottom, <span class="m">Hv</span> is the error position written in <span class="fill">binary</span>. If <span class="m">Hv</span> = 0, then <span class="fill">there is no (single) error</span>. The valid blocks are exactly the <span class="fill">null space</span> of <span class="m">H</span>.</p>
+          </div>
+          <p class="small muted">A detail for the curious: column 0 of <span class="m">H</span> is all 0s, so <span class="m">H</span> never checks bit 0. The whole-block check is what sets bit 0, which is why there are 2<sup>11</sup> valid blocks, not 2<sup>12</sup>.</p>
+
+          <h3 id="p3-practice">Practice</h3>
+          <div class="ak-q">
+            <span class="ak-n">3</span>
+            <div>
+              <p class="ask">Compute <span class="m">Hv</span> for the block from Part 1 #6, 0010 1011 1010 1110.</p>
+              <div class="ans" data-fig="p3-3-text"></div>
+              <div data-fig="p3-3"></div>
+            </div>
+          </div>
+          <div class="ak-q">
+            <span class="ak-n">4</span>
+            <div>
+              <p class="ask">Compute <span class="m">Hv</span> for 1111 0011 1010 0010 and fix the block.</p>
+              <div class="ans" data-fig="p3-4-text"></div>
+              <div data-fig="p3-4"></div>
+            </div>
+          </div>
+          <div class="ak-q">
+            <span class="ak-n">5</span>
+            <div>
+              <p class="ask">Compute <span class="m">Hv</span> for the block you built in Part 2 #5, 0010 1011 1000 1110.</p>
+              <div class="ans" data-fig="p3-5-text"></div>
+              <div data-fig="p3-5"></div>
+            </div>
+          </div>
+          <p>The Summary Guide in the notes has no blanks, so there is nothing to check there.</p>
+
+          <h3 id="p3-further">Going further</h3>
+          <div class="ak-q">
+            <span class="ak-n">1</span>
+            <div>
+              <p class="ask">What happens if 3 bits flip?</p>
+              <p class="ans">Three flips leave the whole block <b>odd</b>, so the receiver thinks there is <b>one error</b>. It flips the bit <span class="m">Hv</span> points to, which is the XOR of the three positions (bit 0 if it comes out as 0). That is never one of the three flipped bits, so the receiver ends up with <b>4 wrong bits</b>. It is wrong, and it doesn't know it.</p>
+            </div>
+          </div>
+          <div class="ak-q">
+            <span class="ak-n">2</span>
+            <div>
+              <p class="ask">Why do the parity bits sit at the powers of 2?</p>
+              <p class="ans">Each parity bit must be checked by <b>exactly one question</b>, so the sender can set it on its own without changing any other question. The powers of 2 are the positions with a <b>single 1</b> in binary. Bit 4 = 0100 is checked only by Q3, while bit 3 = 0011 is checked by both Q1 and Q2.</p>
+            </div>
+          </div>
+          <div class="ak-q">
+            <span class="ak-n">3</span>
+            <div>
+              <p class="ask">How many valid 16-bit blocks are there?</p>
+              <p class="ans">There are 11 message bits, and each choice of them gives exactly one valid block, so there are 2<sup>11</sup> = <b>2048</b> valid blocks.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>

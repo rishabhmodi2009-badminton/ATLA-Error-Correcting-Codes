@@ -15,6 +15,8 @@ Live site: https://rishabhmodi2009-badminton.github.io/ATLA-Error-Correcting-Cod
 | `practice.html` | Endless auto-checked problems: find the error, be the sender, 0/1/2 errors, compute `Hv`, parity bit patterns, and binary. |
 | `answers.html` | Worked answers for the notes packet, by part and question number. |
 
+Every page has a light and a dark theme. It follows the device setting until you press the sun/moon button in the header, and then remembers your choice.
+
 The code uses a 16-bit extended Hamming code: bits 0 to 15 in a 4 by 4 grid, parity bits at 1, 2, 4 and 8, bit 0 as the whole-block parity bit, and 11 message bits.
 
 ## Run it locally
@@ -32,8 +34,11 @@ Then open http://localhost:8000 in a browser.
 - `assets/js/hamming.js`: encoding, checking and decoding logic
 - `assets/js/grid.js`, `assets/js/panels.js`, `assets/js/ui.js`: the bit grid, the checks list, the verdict, and the `Hv` view
 - `assets/js/<page>.js`: one script per page
+- `assets/js/theme.js`: the light/dark theme button
 - `assets/css/style.css`: all styles
 - `assets/fonts/`: Latin Modern (see `LICENSE-LatinModern.txt`)
+- `tools/pages/`: the body of each page. `python3 tools/build.py` adds the shared header and footer and writes the `.html` files at the top level, so edit the page bodies there, then rebuild.
+- `tools/tests/`: browser tests (Python Playwright) and answer checks (`node tools/tests/verify_answers.mjs`)
 
 ## Credits
 

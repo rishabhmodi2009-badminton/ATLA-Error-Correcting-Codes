@@ -1,0 +1,181 @@
+<main>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>How Hamming codes work</h1>
+      <p>The whole lesson on one page. Read it top to bottom, or use the list to jump to a section.</p>
+    </header>
+
+    <div class="doc">
+      <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#copies">Why not just send copies?</a></li>
+          <li><a href="#parity">Parity checks</a></li>
+          <li><a href="#block">The 16-bit block and 4 questions</a></li>
+          <li><a href="#scaling">Scaling up</a></li>
+          <li><a href="#pattern">The parity bit pattern</a></li>
+          <li><a href="#bit-zero">The complication: bit 0</a></li>
+          <li><a href="#matrix">The linear algebra view</a></li>
+          <li><a href="#summary">Summary checklist</a></li>
+        </ol>
+      </nav>
+
+      <div class="prose">
+        <section id="copies" aria-labelledby="copies-h">
+          <h2 id="copies-h">Why not just send copies?</h2>
+          <p>Whenever data travels, by radio, through a cable, or off a scratched disc, a few bits can flip: a 0 arrives as a 1, or a 1 arrives as a 0. The receiver needs a way to notice and fix that.</p>
+          <p>The simplest idea is to send every message three times and let the copies vote. If one copy has a flipped bit, the other two outvote it.</p>
+          <div class="figure" data-fig="copies"></div>
+          <p>This has two big problems.</p>
+          <ul>
+            <li><b>It is wasteful.</b> Only one of the three copies is the message, so 2 out of every 3 bits are extra. That is 2/3, or 66.7%, of the space spent on redundancy.</li>
+            <li><b>It can still fail.</b> If the same bit flips in two copies, the vote picks the wrong value and nobody notices.</li>
+          </ul>
+          <p>Hamming codes do much better. In a 16-bit block, 11 bits are message and only 5 are extra, and the receiver can still fix any single flipped bit.</p>
+        </section>
+
+        <section id="parity" aria-labelledby="parity-h">
+          <h2 id="parity-h">Parity checks</h2>
+          <p>A cheaper idea is to add one extra bit, called a <b>parity bit</b>. The sender sets it so the whole block has an even number of 1s.</p>
+          <div class="figure">
+            <div data-fig="parity-row"></div>
+            <p class="cap">The message 1011001 has four 1s. Four is already even, so the parity bit (green) is 0.</p>
+          </div>
+          <p>The receiver counts the 1s. If the count is odd, it knows an error happened. But it has no idea where: any one of the bits could be the one that flipped.</p>
+          <p>Worse, if two bits flip, the count is even again. The check passes and both errors go unnoticed.</p>
+          <div class="callout">
+            <p>A parity bit makes the number of 1s in the bits it checks <b>even</b>. If the receiver counts an <b>odd</b> number of 1s, it knows an error happened, but not <b>where</b>.</p>
+          </div>
+        </section>
+
+        <section id="block" aria-labelledby="block-h">
+          <h2 id="block-h">The 16-bit block and Hamming's 4 questions</h2>
+          <p>Hamming's idea: use several parity bits, each checking a different part of the block, so that their answers together point to the error.</p>
+          <p>Lay out 16 bits in a 4 by 4 grid, numbered 0 to 15, left to right and top to bottom. Rows and columns are counted from 0 too. The parity bits sit at the powers of 2: <b>1, 2, 4 and 8</b>. Bit 0 has a special job you will meet later. The other 11 bits carry the message.</p>
+          <div class="figure">
+            <div data-fig="layout"></div>
+            <p class="cap">Positions 0 to 15. Green: parity bits. Amber: bit 0. White: the 11 message bits.</p>
+          </div>
+          <p>Each parity bit belongs to one question. A question is a parity check on 8 bits, and the sender sets that question's parity bit (dark blue below) to make its count even.</p>
+          <div class="qfig" data-fig="questions"></div>
+          <p>When a question counts an odd number of 1s, it <b>fails</b>: the error is somewhere in its 8 bits. Q1 and Q2 together give the column.</p>
+          <div class="table-scroll">
+            <table class="data">
+              <thead><tr><th scope="col">Q1 (odd columns)</th><th scope="col">Q2 (right half)</th><th scope="col">Column</th></tr></thead>
+              <tbody>
+                <tr><td>pass</td><td>pass</td><td>0</td></tr>
+                <tr><td>fail</td><td>pass</td><td>1</td></tr>
+                <tr><td>pass</td><td>fail</td><td>2</td></tr>
+                <tr><td>fail</td><td>fail</td><td>3</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:1em">Q3 (odd rows) and Q4 (bottom half) give the row in exactly the same way. The error is at bit <b>4 × row + column</b>. For example, if Q2 and Q4 fail, the error is in column 2 and row 2, so it is bit 10.</p>
+          <h3>Try it</h3>
+          <p>This block has one flipped bit. Hover over a question, or tap it, to see its bits. Tap any bit to flip it.</p>
+          <div class="split figure">
+            <div data-fig="try-grid"></div>
+            <div>
+              <div data-fig="try-checks"></div>
+              <div class="verdict" data-fig="try-verdict" aria-live="polite"></div>
+            </div>
+          </div>
+          <div class="callout">
+            <p><b>Hamming's 4 questions.</b> Q1 and Q2 find the <b>column</b>. Q3 and Q4 find the <b>row</b>. Then <b>flip</b> that bit to fix it.</p>
+          </div>
+        </section>
+
+        <section id="scaling" aria-labelledby="scaling-h">
+          <h2 id="scaling-h">Scaling up</h2>
+          <p>Each yes-or-no question cuts the possible positions in half. With 16 positions you need 4 questions, since 2<sup>4</sup> = 16. In general, a block of 2<sup><span class="m">x</span></sup> bits needs <span class="m">x</span> questions, plus 1 more bit for bit 0's job.</p>
+          <div class="table-scroll">
+            <table class="data">
+              <thead><tr><th scope="col">Block size</th><th scope="col">Questions</th><th scope="col">Redundant bits</th><th scope="col">Share of the block</th></tr></thead>
+              <tbody>
+                <tr><td>16 = 2<sup>4</sup></td><td>4</td><td>4 + 1 = 5</td><td>5/16 = 31.25%</td></tr>
+                <tr><td>64 = 2<sup>6</sup></td><td>6</td><td>6 + 1 = 7</td><td>7/64 ≈ 10.9%</td></tr>
+                <tr><td>256 = 2<sup>8</sup></td><td>8</td><td>8 + 1 = 9</td><td>9/256 ≈ 3.5%</td></tr>
+                <tr><td>1024 = 2<sup>10</sup></td><td>10</td><td>10 + 1 = 11</td><td>11/1024 ≈ 1.1%</td></tr>
+                <tr><td>3 copies</td><td></td><td>2 of every 3 bits</td><td>2/3 ≈ 66.7%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:1em">The bigger the block, the smaller the cost. The catch is that one block can only fix one error, so a huge block on a noisy channel is risky. Real systems choose a block size that fits how noisy the channel is.</p>
+        </section>
+
+        <section id="pattern" aria-labelledby="pattern-h">
+          <h2 id="pattern-h">The parity bit pattern</h2>
+          <p>Bigger blocks don't fit in a neat 4 by 4 square, but the parity bits follow a simple rule. Parity bit 2<sup><span class="m">k</span></sup> starts at its own position, <b>checks</b> 2<sup><span class="m">k</span></sup> positions in a row, <b>skips</b> the next 2<sup><span class="m">k</span></sup>, and repeats. Here it is for a 32-bit block.</p>
+          <div class="strips" data-fig="strips"></div>
+          <p>Why does this work? Write each position in binary. Parity bit 2<sup><span class="m">k</span></sup> checks exactly the positions with a 1 in that place. Bit 4 checks 4, 5, 6, 7, 12, 13, 14 and 15, and in binary every one of them has a 1 in the 4s place (0100, 0101, 0110, 0111, 1100, and so on). In the 16-bit grid, that is the same set as Q3, the odd rows.</p>
+        </section>
+
+        <section id="bit-zero" aria-labelledby="bit-zero-h">
+          <h2 id="bit-zero-h">A slight complication: bit 0</h2>
+          <p>Four questions each pass or fail, so together they have 2<sup>4</sup> = 16 possible outcomes. But the receiver has to tell apart 17 possibilities: an error at any of the 16 bits, or <b>no error at all</b>. That is one too many.</p>
+          <p>The fix is to give bit 0 a job: it becomes a parity bit for the <b>whole block</b>. The sender fills in bits 1 to 15 first, then sets bit 0 so the whole block has an even number of 1s. This version is called the <b>extended Hamming code</b>.</p>
+          <p>Now the receiver checks two things: do the 4 questions pass or fail, and is the whole block even or odd?</p>
+          <div class="table-scroll">
+            <table class="data">
+              <thead><tr><th scope="col">Whole block</th><th scope="col">4 questions</th><th scope="col">What happened</th><th scope="col">What to do</th></tr></thead>
+              <tbody>
+                <tr><td>Even</td><td>All pass</td><td>No error</td><td>Nothing</td></tr>
+                <tr><td>Odd</td><td>Some fail</td><td>One error</td><td>Flip the bit the questions point to</td></tr>
+                <tr><td>Odd</td><td>All pass</td><td>Bit 0 itself flipped</td><td>Flip bit 0</td></tr>
+                <tr><td>Even</td><td>Some fail</td><td>Two errors</td><td>Detect them, but they can't be fixed: ask for the block again</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Why two errors can't be fixed</h3>
+          <p>Two flips cancel out in the whole-block count, so the block looks even. Meanwhile the 4 questions point to the wrong place. Below, bits 3 and 5 flipped (red dots), and the questions point to bit 6 (dark ring), a bit nobody touched. Flipping it would make 3 wrong bits instead of 2, so the receiver doesn't guess. It asks for the block again.</p>
+          <p class="small muted">If one of the two flips is bit 0, the questions point to the other flip. The receiver can't tell that case apart from the others, so it still asks again.</p>
+          <div class="figure">
+            <div data-fig="two-errors"></div>
+            <p class="cap">3 is 0011 and 5 is 0101 in binary. Where they differ, the questions fail, giving 0110, which is 6.</p>
+          </div>
+          <div class="callout">
+            <p><b>Extended Hamming code.</b> It can fix any <b>one</b> error and detect <b>two</b> errors, but it cannot <b>fix</b> two.</p>
+          </div>
+        </section>
+
+        <section id="matrix" aria-labelledby="matrix-h">
+          <h2 id="matrix-h">The linear algebra view</h2>
+          <p>Everything the 4 questions do can be written as one matrix product. Put the questions into a 4 by 16 matrix <span class="m">H</span>. Each row is one question, in the order Q4, Q3, Q2, Q1 from top to bottom. A 1 means that question checks that bit.</p>
+          <div class="figure">
+            <div data-fig="H"></div>
+            <p class="cap">The parity-check matrix <span class="m">H</span>. Columns 10 and 13 are shaded.</p>
+          </div>
+          <p>Look down any column: <b>column <span class="m">k</span> is <span class="m">k</span> written in binary.</b> Column 10 reads 1010 and column 13 reads 1101. That is no accident. Each question checks the bits with a 1 in its binary place, which is the pattern from the section above.</p>
+          <p>Now write the received block as a vector <span class="m">v</span> with 16 entries. Each row of <span class="m">H</span> times <span class="m">v</span> counts how many 1s that question sees. Take each count mod 2 and you get the question results (1 for fail, 0 for pass). Read top to bottom, <span class="m">Hv</span> is the error position in binary.</p>
+          <h3>Try it</h3>
+          <p>Tap bits to flip them and watch <span class="m">Hv</span> change. Shaded columns are where <span class="m">v</span> has a 1.</p>
+          <div class="figure" data-fig="hv-grid"></div>
+          <div class="figure" data-fig="hv-view"></div>
+          <h3>Why it works</h3>
+          <p>Say the sender sent a valid block <span class="m">c</span> and one bit flipped, at position <span class="m">k</span>. The received block is <span class="m">v</span> = <span class="m">c</span> + <span class="m">e<sub>k</sub></span>, where <span class="m">e<sub>k</sub></span> is all 0s except a 1 at position <span class="m">k</span>. (Mod 2, adding 1 to a bit flips it.) Multiply by <span class="m">H</span>:</p>
+          <p class="eq"><span class="m">Hv</span> = <span class="m">Hc</span> + <span class="m">He<sub>k</sub></span> = 0 + (column <span class="m">k</span> of <span class="m">H</span>) = <span class="m">k</span> in binary</p>
+          <p><span class="m">Hc</span> = 0 because every question passes on a valid block. <span class="m">He<sub>k</sub></span> just picks out column <span class="m">k</span>. So <span class="m">Hv</span> names the flipped bit, no matter what the message was.</p>
+          <h3>Valid blocks and the null space</h3>
+          <p>If <span class="m">Hv</span> = 0, there is no single error. The vectors with <span class="m">Hc</span> = 0 make up the <b>null space</b> of <span class="m">H</span>, so the valid blocks are the null space of <span class="m">H</span> (with bit 0 set by the whole-block check).</p>
+          <p>How many valid blocks are there? The 11 message bits can be anything, and then every parity bit is forced. So there are 2<sup>11</sup> = <b>2048</b> valid blocks out of 2<sup>16</sup> = 65,536 possible 16-bit patterns.</p>
+          <p class="small muted">A detail for the curious: column 0 of <span class="m">H</span> is all 0s, so <span class="m">H</span> never looks at bit 0, and on its own its null space has 2<sup>12</sup> vectors. The whole-block check pins bit 0 down. Add a fifth row of all 1s to <span class="m">H</span> and its null space is exactly the 2048 valid blocks.</p>
+        </section>
+
+        <section id="summary" aria-labelledby="summary-h">
+          <h2 id="summary-h">Summary checklist</h2>
+          <ul>
+            <li>Sending 3 copies spends 66.7% of the space on redundancy, and fails if the same bit flips in two copies.</li>
+            <li>A parity bit makes the count of 1s even. An odd count means an error happened, but not where. Two flips go unnoticed.</li>
+            <li>In a 16-bit block, the parity bits are 1, 2, 4 and 8, bit 0 checks the whole block, and the other 11 bits carry the message.</li>
+            <li>Q1 (odd columns) and Q2 (right half) give the column. Q3 (odd rows) and Q4 (bottom half) give the row. The error is at 4 × row + column.</li>
+            <li>Even and all pass: no error. Odd and some fail: one error, flip it. Odd and all pass: bit 0 flipped. Even and some fail: two errors, ask again.</li>
+            <li>2<sup><span class="m">x</span></sup> bits need <span class="m">x</span> questions plus bit 0, so bigger blocks waste less.</li>
+            <li>Parity bit 2<sup><span class="m">k</span></sup> checks 2<sup><span class="m">k</span></sup>, skips 2<sup><span class="m">k</span></sup>, and repeats.</li>
+            <li><span class="m">H</span> is 4 by 16 and column <span class="m">k</span> is <span class="m">k</span> in binary. <span class="m">Hv</span> mod 2 is the error position, and valid blocks have <span class="m">Hv</span> = 0.</li>
+          </ul>
+          <p>Ready to test yourself? Head to <a href="practice.html">Practice</a>, or check your notes with the <a href="answers.html">answer key</a>.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>

@@ -1,0 +1,41 @@
+<main>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Playground</h1>
+      <p>Start from a valid block, then play the part of the noise. Flip one bit, two bits, or more, and see when the receiver gets it right and when it gets fooled.</p>
+    </header>
+
+    <section class="panel" aria-label="Bit grid and receiver checks">
+      <div class="split">
+        <div>
+          <div id="pg-grid"></div>
+          <div class="legend" aria-hidden="true">
+            <span><i class="parity"></i>Parity bit</span>
+            <span><i class="zero"></i>Bit 0</span>
+            <span><i class="check"></i>Checked by the question you picked</span>
+            <span><i class="flip"></i>You flipped it</span>
+            <span><i class="err"></i>Where the receiver points</span>
+          </div>
+          <div class="btn-row board-tools">
+            <button type="button" class="btn" id="pg-new">New valid block</button>
+            <button type="button" class="btn quiet" id="pg-random">Flip a random bit</button>
+            <button type="button" class="btn quiet" id="pg-undo">Undo my flips</button>
+          </div>
+        </div>
+        <div>
+          <h2 class="h3-size">What the receiver sees</h2>
+          <p class="panel-note">Each question counts the 1s in its bits. An odd count means it fails.</p>
+          <div id="pg-checks"></div>
+          <div class="verdict" id="pg-verdict" aria-live="polite"></div>
+          <p class="flips-note" id="pg-flips" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel section-gap" aria-labelledby="hv-title">
+      <h2 id="hv-title">The same checks as one matrix product</h2>
+      <p class="panel-note">Each row of <span class="m">H</span> is one question: a 1 means that question checks that bit. Multiply <span class="m">H</span> by the received block <span class="m">v</span>, take each answer mod 2, and read the result top to bottom as a binary number.</p>
+      <div id="pg-hv"></div>
+    </section>
+  </div>
+</main>
