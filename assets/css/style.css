@@ -722,3 +722,5 @@ sup { font-size: 0.7em; line-height: 0; }
 .host-table th, .host-table td { text-align: left; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--line); }
 .host-table th { font-size: 0.85rem; color: var(--ink-3); font-weight: 600; }
 .host-table tr.is-wrong td:nth-child(2) { color: var(--red); }
+.host-link { margin: 1rem 0 0; color: var(--ink-3); font-size: 0.95rem; }
+.host-link a { color: var(--ink-2); font-weight: 550; }

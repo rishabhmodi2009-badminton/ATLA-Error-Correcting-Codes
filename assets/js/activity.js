@@ -399,6 +399,7 @@ function renderHost(st) {
 
 // ---------- start ----------
 if (IS_HOST) {
+  $('#host-link').innerHTML = '<a href="activity.html">Back to the player view</a>';
   hostPoll();
   setInterval(() => hostPoll(), 2000);
 } else {
