@@ -665,3 +665,19 @@ sup { font-size: 0.7em; line-height: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- home: one neutral palette, blue = what a question checks, red = the error ---------- */
+.home .hero-math { margin: 0 0 1.8rem; padding: 1rem 1.15rem; border: 1.5px solid var(--line); border-radius: 14px; max-width: 48ch; color: var(--ink-2); line-height: 1.55; }
+.home .hero-math p { margin: 0; }
+.home .hero-math p + p { margin-top: 0.7rem; }
+.home .hv-live { display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem; color: var(--ink); font-size: 1.15rem; }
+.home .hv-live .vec { font-size: 1rem; line-height: 1.15; }
+.home .hero-hint { margin: 0 0 1rem; color: var(--ink-2); }
+.home .mini span.on, .home .mini-all span.on { background: var(--ink-3); }
+.home .mini span.own, .home .mini-all span.own { background: var(--ink); }
+.home .check:hover, .home .check[aria-pressed='true'] { border-color: var(--blue-line); }
+.home .checks li:last-child .check { border-style: solid; }
+.home .badge { background: transparent; color: var(--ink-3); padding-inline: 0; min-width: 2.6rem; text-align: right; }
+.home .check.is-bad .badge { background: transparent; color: var(--red); }
+.home .verdict, .home .verdict.warn, .home .verdict.bad { background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); border-left: 5px solid var(--ink-3); }
+.home .verdict.warn, .home .verdict.bad { border-left-color: var(--red); }

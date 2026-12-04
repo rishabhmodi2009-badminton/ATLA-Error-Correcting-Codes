@@ -1,21 +1,26 @@
 <main>
   <div class="wrap">
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero home" aria-labelledby="hero-title">
       <div>
         <h1 id="hero-title">Flip any bit. Four questions will find it.</h1>
-        <p class="lede">A Hamming code hides a few parity bits inside each block, so the receiver can find and fix a flipped bit on its own, without asking for the block again.</p>
+        <p class="lede">Every file is just 1s and 0s, and noise can flip any of them. Sending copies works, but wastes most of the space. A Hamming code adds a few parity bits to each 16-bit block, so the receiver can find and fix a flipped bit on its own.</p>
+        <div class="hero-math">
+          <p>Each of Hamming's four questions is one row of a 4&nbsp;&times;&nbsp;16 matrix <span class="m">H</span>: a 1 where the question checks that bit, a 0 where it doesn't. Unfold the block into a vector <span class="m">v</span>, and one product asks all four at once:</p>
+          <p class="hv-live" id="hero-hv" aria-live="polite"></p>
+          <p>Read top to bottom, <span class="m">Hv</span> (mod&nbsp;2) is the flipped bit's position in binary. If <span class="m">Hv</span>&nbsp;=&nbsp;0, nothing flipped: valid blocks are exactly the null space of <span class="m">H</span>.</p>
+        </div>
         <div class="btn-row">
           <a class="btn" href="practice.html">Start practicing</a>
           <a class="btn quiet" href="learn.html">Review the lesson</a>
         </div>
       </div>
       <div class="hero-right">
+        <p class="hero-hint">Tap a bit to flip it, like noise would. Tap a question to see which bits it checks.</p>
         <div class="hero-board">
           <div id="hero-grid"></div>
           <div class="side" id="hero-checks"></div>
         </div>
         <div class="verdict" id="hero-verdict" aria-live="polite"></div>
-        <p class="hero-hint">Tap a bit to flip it, like noise would. Hover over a question, or tap it, to see which bits it checks.</p>
       </div>
     </section>
 
