@@ -21,7 +21,7 @@ function renderHv(bits) {
   else tail = 'two errors (the whole block is even)';
   math.innerHTML = '<span class="m">Hv</span> = ';
   math.append(vec(r.mod), ' = ');
-  math.insertAdjacentHTML('beforeend', `<span><span class="m up">${r.mod.join('')}</span><sub>2</sub></span> &rarr; <b>${tail}</b>`);
+  math.insertAdjacentHTML('beforeend', `<span class="m up">${r.mod.join('')}</span> &rarr; <b>${tail}</b>`);
 }
 
 function update(bits) {
