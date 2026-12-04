@@ -718,3 +718,7 @@ sup { font-size: 0.7em; line-height: 0; }
 .home .legend i.zero { background: #f5c518; border-color: #f5c518; }
 .home .mini span.own { background: #22c55e; }
 .home .mini-all span.own { background: #f5c518; }
+.thanks { padding: 1rem 0 0.5rem; }
+.thanks h2 { margin-bottom: 0.7rem; }
+.thanks-score { font-size: 1.25rem; color: var(--ink); margin: 0 0 0.6rem; }
+.thanks .panel-note { max-width: 60ch; }

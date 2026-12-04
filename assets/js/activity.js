@@ -245,6 +245,11 @@ function resultView(st) {
   return () => {
     const me = st.me;
     const r = me.result;
+    const sc = store.get('atla-score');
+    const score = sc && sc.gameId === st.gameId ? sc : { gameId: st.gameId, rounds: {} };
+    score.name = me.name;
+    score.rounds[st.round] = r.correct;
+    store.set('atla-score', score);
     const grid = createGrid(el('div'), { bits: me.received, size: 'sm', label: 'The block you received' });
     grid.mark('is-error', r.flips);
     const marks = store.get(`atla-marks-${session.pid}-${st.round}`) || {};
@@ -269,6 +274,22 @@ function resultView(st) {
   };
 }
 
+function thanksView(sc) {
+  return () => {
+    const results = Object.values(sc.rounds);
+    const right = results.filter(Boolean).length;
+    root.append(
+      el('div', { class: 'thanks' },
+        el('h2', { text: `Thanks for playing, ${sc.name}!` }),
+        results.length ? el('p', { class: 'thanks-score', text: `You got ${right} of ${results.length} ${results.length === 1 ? 'block' : 'blocks'} right.` }) : null,
+        el('p', { class: 'panel-note', text: 'Every block you checked came down to four parity checks, or one product, Hv (mod 2). That is all a receiver needs to find and fix a flipped bit.' }),
+        el('div', { class: 'btn-row' },
+          el('a', { class: 'btn', href: 'practice.html', text: 'Keep practicing' }),
+          el('a', { class: 'btn quiet', href: 'index.html', text: 'Back to home' }))),
+    );
+  };
+}
+
 async function poll(extra) {
   let st;
   try {
@@ -281,8 +302,18 @@ async function poll(extra) {
     return;
   }
   endsAt = st.endsAt;
-  if (session && session.gameId !== st.gameId) { session = null; store.set('atla-game', null); }
-  if (st.phase === 'closed') return show('closed', message('No game running', 'This activity opens when your teacher starts a game. Keep this page open and it will appear here.'));
+  if (session && session.gameId !== st.gameId) {
+    const sc = store.get('atla-score');
+    if (st.phase === 'closed' && sc && sc.gameId === session.gameId) store.set('atla-thanks', sc);
+    session = null;
+    store.set('atla-game', null);
+  }
+  if (st.phase === 'closed') {
+    const thanks = store.get('atla-thanks');
+    if (thanks) return show('thanks', thanksView(thanks));
+    return show('closed', message('No game running', 'This activity opens when your teacher starts a game. Keep this page open and it will appear here.'));
+  }
+  store.set('atla-thanks', null);
   if (!session || !st.me) {
     if (st.phase === 'lobby' || st.phase === 'send') { show(`join-${st.gameId}`, joinView(st)); paintCount(`${st.players} ${st.players === 1 ? 'player has' : 'players have'} joined.`); return; }
     return show('late', message('A round is in progress', 'You can join when the next round starts.'));
