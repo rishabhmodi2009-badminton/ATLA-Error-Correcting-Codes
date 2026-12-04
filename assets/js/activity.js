@@ -315,13 +315,14 @@ async function poll(extra) {
   }
   store.set('atla-thanks', null);
   if (!session || !st.me) {
-    if (st.phase === 'lobby' || st.phase === 'send') { show(`join-${st.gameId}`, joinView(st)); paintCount(`${st.players} ${st.players === 1 ? 'player has' : 'players have'} joined.`); return; }
-    return show('late', message('A round is in progress', 'You can join when the next round starts.'));
+    show(`join-${st.gameId}`, joinView(st));
+    paintCount(st.phase === 'lobby' || st.phase === 'send' ? `${st.players} ${st.players === 1 ? 'player has' : 'players have'} joined.` : 'A round is going on now. Join and you\'ll be in the next one.');
+    return;
   }
   const me = st.me;
   const k = `${st.gameId}-${st.round}-${st.phase}`;
   if (st.phase === 'lobby') { show(k, waitView(`You're in as ${me.name}`, st, 'Waiting for the round to start')); return paintCount(`${st.players} ${st.players === 1 ? 'player' : 'players'} in the game.`); }
-  if (!me.inRound) return show(`${k}-out`, message(`You're in as ${me.name}`, 'This round started before you joined. You\'ll be in the next one.'));
+  if (!me.inRound) return show(`${k}-out`, message(`You're in as ${me.name}`, 'This round started before you joined. You\'ll be in the next one when your teacher starts it.'));
   if (st.phase === 'send') {
     if (!me.sendDone) return show(k, sendView(st));
     show(`${k}-done`, waitView('Block sent', st, 'Part 1 · Send'));
@@ -434,6 +435,12 @@ if (IS_HOST) {
   hostPoll();
   setInterval(() => hostPoll(), 2000);
 } else {
+  $('#reset-tab').addEventListener('click', () => {
+    Object.keys(localStorage).filter((k) => k.startsWith('atla-') && k !== 'atla-host-key').forEach((k) => localStorage.removeItem(k));
+    session = null;
+    viewKey = null;
+    poll();
+  });
   session = store.get('atla-game');
   poll();
   setInterval(() => poll(), 1500);

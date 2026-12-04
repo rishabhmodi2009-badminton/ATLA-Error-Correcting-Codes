@@ -722,3 +722,5 @@ sup { font-size: 0.7em; line-height: 0; }
 .thanks h2 { margin-bottom: 0.7rem; }
 .thanks-score { font-size: 1.25rem; color: var(--ink); margin: 0 0 0.6rem; }
 .thanks .panel-note { max-width: 60ch; }
+.link-btn { font: inherit; color: var(--ink-2); font-weight: 550; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+.link-btn:hover { color: var(--ink); }
