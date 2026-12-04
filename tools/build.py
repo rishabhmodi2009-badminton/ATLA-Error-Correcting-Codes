@@ -1,13 +1,14 @@
 import pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = pathlib.Path(__file__).resolve().parent / 'pages'
-NAV = [('index.html','Home'),('learn.html','Learn'),('playground.html','Playground'),('encoder.html','Encoder'),('practice.html','Practice'),('answers.html','Answer key')]
+NAV = [('index.html','Home'),('learn.html','Learn'),('playground.html','Playground'),('encoder.html','Encoder'),('practice.html','Practice'),('activity.html','Activity'),('answers.html','Answer key')]
 PAGES = {
  'index.html': ('Hamming Codes: flip a bit, find the error', 'Interactive study site for Hamming codes and the parity-check matrix, made for an Advanced Topics: Linear Algebra masterclass.', 'home.js'),
  'learn.html': ('Learn | Hamming Codes', 'The whole Hamming codes lesson on one page: parity checks, Hamming\'s 4 questions, extended Hamming, and the parity-check matrix H.', 'learn.js'),
  'playground.html': ('Playground | Hamming Codes', 'Flip bits in a 16-bit block and watch the parity checks and Hv update live.', 'playground.js'),
  'encoder.html': ('Encoder | Hamming Codes', 'Turn 11 message bits into a 16-bit Hamming block, send it through noise, and decode it.', 'encoder.js'),
  'practice.html': ('Practice | Hamming Codes', 'Auto-checked Hamming code practice problems: find the error, encode, Hv, and more.', 'practice.js'),
+ 'activity.html': ('Sending and Receiving Activity | Hamming Codes', 'A live class game: flip bits in a block, then find and fix the errors in someone else\'s block.', 'activity.js'),
  'answers.html': ('Answer key | Hamming Codes', 'Worked answers for the Error-Correcting Codes notes packet.', 'answers.js'),
 }
 ROLE = lambda k: 'z' if k==0 else 'p' if k in (1,2,4,8) else 'd'
@@ -36,8 +37,8 @@ def page(fname, body):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=3">
-  <script src="assets/js/theme.js?v=3" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <script src="assets/js/theme.js?v=4" defer></script>
   <script type="module" src="assets/js/{js}"></script>
 </head>
 <body>

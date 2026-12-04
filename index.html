@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=3">
-  <script src="assets/js/theme.js?v=3" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <script src="assets/js/theme.js?v=4" defer></script>
   <script type="module" src="assets/js/home.js"></script>
 </head>
 <body>
@@ -24,6 +24,7 @@
         <a href="playground.html">Playground</a>
         <a href="encoder.html">Encoder</a>
         <a href="practice.html">Practice</a>
+        <a href="activity.html">Activity</a>
         <a href="answers.html">Answer key</a>
       </nav>
       <button class="theme-toggle" type="button" aria-label="Switch theme">
@@ -53,6 +54,10 @@
         <div class="hero-board">
           <div id="hero-grid"></div>
           <div class="side" id="hero-checks"></div>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span><i class="parity"></i>Parity bits 1, 2, 4, 8</span>
+          <span><i class="zero"></i>Bit 0 checks the whole block</span>
         </div>
         <div class="verdict" id="hero-verdict" aria-live="polite"></div>
       </div>

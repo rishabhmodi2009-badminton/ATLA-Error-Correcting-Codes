@@ -6,7 +6,7 @@ import { $, renderVerdict, showError, vec } from './ui.js';
 
 const START = parseBits('0011 1010 0010 1001'); // one error at bit 10
 
-const grid = createGrid($('#hero-grid'), { bits: START, size: 'md', clickable: true, showRoles: false, label: 'A 16-bit block. Tap a bit to flip it.' });
+const grid = createGrid($('#hero-grid'), { bits: START, size: 'md', clickable: true, label: 'A 16-bit block. Tap a bit to flip it.' });
 const checks = createChecks($('#hero-checks'), grid);
 const box = $('#hero-verdict');
 const math = $('#hero-hv');
