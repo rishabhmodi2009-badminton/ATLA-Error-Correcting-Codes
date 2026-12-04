@@ -116,35 +116,57 @@ export function createHvView(container, { compact = false } = {}) {
   wrap.className = `hv${compact ? ' hv-compact' : ''}`;
   const scroller = document.createElement('div');
   scroller.className = 'hv-scroll';
-  const table = document.createElement('div');
-  table.className = 'hv-table';
-  table.style.setProperty('--cols', SIZE);
+  const eq = document.createElement('div');
+  eq.className = 'hv-eq';
+  eq.setAttribute('role', 'img');
 
-  const cells = []; // cells[r][k], r = 0..3 for H, r = 4 for v
-  const counts = [];
-  const mods = [];
+  const div = (cls, text = '', parent = null) => {
+    const d = document.createElement('div');
+    d.className = cls;
+    d.textContent = text;
+    if (parent) parent.append(d);
+    return d;
+  };
+  // A bracket pair laid over grid cells: rows and columns are CSS grid lines.
+  const bracket = (parent, col, row) => { const b = div('mat-br', '', parent); b.style.gridColumn = col; b.style.gridRow = row; };
 
-  const add = (cls, text = '') => { const d = document.createElement('div'); d.className = cls; d.textContent = text; table.append(d); return d; };
-
-  // header
-  add('hv-label hv-head', '');
-  for (let k = 0; k < SIZE; k++) add('hv-idx', k);
-  add('hv-side hv-head', 'count');
-  add('hv-side hv-head', 'mod 2');
-
+  // H: a header row of bit numbers, then 4 labelled rows.
+  const hGrid = div('hv-H', '', eq);
+  div('hv-cap m', 'H', hGrid);
+  for (let k = 0; k < SIZE; k++) div('hv-idx', k, hGrid);
+  const cells = [];
   H.forEach((row, r) => {
-    add('hv-label', H_LABELS[r]);
-    cells[r] = row.map((h, k) => add('hv-cell', h));
-    counts[r] = add('hv-side', '');
-    mods[r] = add('hv-side hv-mod', '');
+    div('hv-label', H_LABELS[r], hGrid);
+    cells[r] = row.map((h) => div(`hv-cell${h ? ' is-one' : ''}`, h, hGrid));
   });
+  bracket(hGrid, '2 / span 16', '2 / span 4');
 
-  add('hv-label hv-vlabel', 'received v');
-  cells[4] = Array.from({ length: SIZE }, () => add('hv-cell hv-v', ''));
-  add('hv-side', '');
-  add('hv-side', '');
+  div('hv-op', '\u00b7', eq);
 
-  scroller.append(table);
+  // v: a 16-entry column vector, each entry labelled with its bit number.
+  const vGrid = div('hv-V', '', eq);
+  div('hv-cap', '', vGrid);
+  div('hv-cap m', 'v', vGrid);
+  const vCells = [];
+  for (let k = 0; k < SIZE; k++) {
+    div('hv-vidx', k, vGrid);
+    vCells.push(div('hv-cell hv-vc', '', vGrid));
+  }
+  bracket(vGrid, '2', '2 / span 16');
+
+  div('hv-op', '=', eq);
+  const vector = (cap) => {
+    const g = div('hv-col', '', eq);
+    div('hv-cap', cap, g);
+    const out = H.map(() => div('hv-cell hv-num', '', g));
+    bracket(g, '1', '2 / span 4');
+    return out;
+  };
+  const counts = vector('counts');
+  div('hv-op hv-op-mod', 'mod 2 \u2192', eq);
+  const mods = vector('mod 2');
+
+  scroller.append(eq);
   const result = document.createElement('p');
   result.className = 'hv-result';
   wrap.append(scroller, result);
@@ -154,10 +176,14 @@ export function createHvView(container, { compact = false } = {}) {
     const r = hv(bits);
     for (let k = 0; k < SIZE; k++) {
       const on = bits[k] === 1;
-      for (let i = 0; i < 5; i++) cells[i][k].classList.toggle('is-on', on);
-      cells[4][k].textContent = bits[k];
-      for (let i = 0; i < 4; i++) cells[i][k].classList.toggle('is-target', r.value !== 0 && k === r.value);
+      for (let i = 0; i < 4; i++) {
+        cells[i][k].classList.toggle('is-on', on);
+        cells[i][k].classList.toggle('is-target', r.value !== 0 && k === r.value);
+      }
+      vCells[k].textContent = bits[k];
+      vCells[k].classList.toggle('is-on', on);
     }
+    eq.setAttribute('aria-label', `H times v equals ${r.raw.join(', ')}, which mod 2 is ${r.mod.join(', ')}`);
     r.raw.forEach((n, i) => { counts[i].textContent = n; mods[i].textContent = r.mod[i]; });
     const ones = bits.map((b, k) => (b ? k : null)).filter((k) => k !== null);
     const sumCols = ones.length ? `the columns where <span class="m">v</span> has a 1 (${listPositions(ones).replace(/^bits? /, '')})` : 'no columns, since <span class="m">v</span> is all 0s';

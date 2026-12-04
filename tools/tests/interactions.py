@@ -93,26 +93,6 @@ with server(), browser() as b:
     ok(not errors, f'learn: no console errors {errors}')
     ctx.close()
 
-    # ---------- answers: rendered values ----------
-    ctx, pg, errors = open_page(b, 'answers.html')
-    t = pg.inner_text('main')
-    checks = {
-        'P1 #6 counts': ['Q1 (odd columns) counts 2 ones: pass', 'Q2 (right half) counts 5 ones: fail', 'Q3 (odd rows) counts 6 ones: pass', 'Q4 (bottom half) counts 5 ones: fail', 'The error is at bit 10. Flip it from 1 to 0', 'whole block has 9 ones'],
-        'P2 #5 working': ['0010 1011 1000 1110'],
-        'P2 #6': ['Q1 (odd columns) counts 3 ones: fail', 'Q2 (right half) counts 5 ones: fail', 'Q3 (odd rows) counts 2 ones: pass', 'Q4 (bottom half) counts 3 ones: fail', 'Failing questions: Q1, Q2, Q4', '8 ones, which is even', 'two errors'],
-        'P3 H rows': ['0000 0000 1111 1111', '0000 1111 0000 1111', '0011 0011 0011 0011', '0101 0101 0101 0101'],
-        'P3 #4': ['= 1101 in binary = 13', 'Flip bit 13 from 0 to 1'],
-        'P3 #3': ['= 1010 in binary = 10'],
-    }
-    for k, needles in checks.items():
-        missing = [n for n in needles if n not in t]
-        ok(not missing, f'answers: {k} {missing or ""}')
-    vecs = pg.evaluate("[...document.querySelectorAll('[data-fig$=-text] .vec')].map(v=>v.innerText.replace(/\\s+/g,''))")
-    ok(vecs == ['5652', '1010', '3363', '1101', '4642', '0000'], f'answers: Hv vectors {vecs}')
-    table = pg.evaluate("[...document.querySelectorAll('[data-fig=p2-5-table] tbody tr')].map(r=>[...r.cells].slice(2).map(c=>c.innerText).join('/'))")
-    ok(table == ['2/0', '3/1', '5/1', '3/1', '8/0'], f'answers: P2 #5 parity table {table}')
-    ok(not errors, f'answers: no console errors {errors}')
-    ctx.close()
 
 fails = [m for c, m in results if not c]
 print(f'\n{len(results) - len(fails)} passed, {len(fails)} failed')

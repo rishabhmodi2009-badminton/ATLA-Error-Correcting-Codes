@@ -266,10 +266,12 @@ button.bit:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--line-2
 .grid-sm .bit-i { right: 4px; bottom: 3px; font-size: 0.56rem; }
 .grid-xs .bit-i { display: none; }
 
-.bit.role-parity { background: var(--green-soft); border-color: var(--green-line); }
-.bit.role-zero { background: var(--amber-soft); border-color: var(--amber-line); }
+.bit.role-parity { background: #22c55e; border-color: #22c55e; color: #04200f; }
+.bit.role-zero { background: #f5c518; border-color: #f5c518; color: #1a1400; }
+.bit.role-parity .bit-i, .bit.role-zero .bit-i { color: rgba(0, 0, 0, 0.55); }
 .bit.is-blank { color: transparent; border-style: dashed; box-shadow: none; }
-.bit.in-check { background: var(--blue-soft); border-color: var(--blue-line); }
+.bit.in-check { background: var(--blue-soft); border-color: var(--blue-line); color: var(--ink); }
+.bit.in-check .bit-i { color: var(--ink-3); }
 .bit.in-check.is-own { background: var(--blue); border-color: var(--blue); color: var(--on-accent); }
 .bit.in-check.is-own .bit-i { color: var(--own-index); }
 .bit.is-error { border-color: var(--red); box-shadow: 0 0 0 3px var(--red), 0 2px 0 var(--line-2); }
@@ -288,8 +290,8 @@ button.bit:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--line-2
 .legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; font-size: 0.88rem; color: var(--ink-2); margin-top: 0.9rem; }
 .legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
 .legend i { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid var(--line-2); background: var(--surface); }
-.legend i.parity { background: var(--green-soft); border-color: var(--green-line); }
-.legend i.zero { background: var(--amber-soft); border-color: var(--amber-line); }
+.legend i.parity { background: #22c55e; border-color: #22c55e; }
+.legend i.zero { background: #f5c518; border-color: #f5c518; }
 .legend i.check { background: var(--blue-soft); border-color: var(--blue-line); }
 .legend i.flip { border: none; background: var(--red); border-radius: 50%; width: 9px; height: 9px; }
 
@@ -387,15 +389,8 @@ button.bit:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--line-2
 .hv-idx { font-family: var(--ui); font-size: 0.72rem; color: var(--ink-3); font-weight: 600; }
 .hv-label { font-family: var(--ui); font-size: 0.82rem; color: var(--ink-2); text-align: right; padding-right: 0.8rem !important; white-space: nowrap; }
 .hv-head { font-size: 0.72rem; }
-.hv-side { font-family: var(--ui); font-size: 0.95rem; font-variant-numeric: tabular-nums; color: var(--ink-2); }
-.hv-side.hv-head { font-size: 0.72rem; color: var(--ink-3); font-weight: 600; }
-.hv-mod { font-family: var(--math); font-size: 1.2rem; color: var(--ink); font-weight: 400; }
 .hv-cell { color: var(--ink-3); }
 .hv-cell.is-on { background: var(--blue-soft); color: var(--ink); }
-.hv-cell.is-target { box-shadow: inset 2px 0 0 var(--red), inset -2px 0 0 var(--red); color: var(--red); }
-.hv-table > .hv-cell.is-target:nth-child(1) { box-shadow: none; }
-.hv-v { border-top: 1.5px solid var(--line-2); margin-top: 0.3rem; color: var(--ink) !important; }
-.hv-vlabel { border-top: 1.5px solid var(--line-2); margin-top: 0.3rem; }
 .hv-result { margin: 1rem 0 0; max-width: 72ch; }
 
 /* ---------- prose (learn, answers) ---------- */
@@ -555,7 +550,7 @@ input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px va
 }
 .strip span.on { background: var(--blue-soft); color: var(--ink); }
 .strip span.own { background: var(--blue); color: var(--on-accent); }
-.strip span.par { background: var(--green-soft); color: var(--green); box-shadow: inset 0 0 0 1.5px var(--green-line); }
+.strip span.par { background: #22c55e; color: #04200f; }
 .strip span.extra { background: var(--red-soft); color: var(--red); }
 .strip span.missed { box-shadow: inset 0 0 0 2px var(--red); }
 .strips { display: grid; gap: 1.1rem; margin: 1.4rem 0; }
@@ -601,7 +596,6 @@ input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px va
 #prob-inputs:not(:empty) { margin-bottom: 1.1rem; }
 #prob-inputs .note-line { margin-top: 0; }
 .prob .feedback .hv { margin-top: 0.8rem; }
-.feedback .hv-table { font-size: 1.05rem; }
 .feedback ol { margin: 0.3rem 0 0.4rem; padding-left: 1.2rem; }
 .feedback li { margin-bottom: 0.2rem; }
 .place { display: grid; grid-template-columns: repeat(4, 3.2rem); gap: 6px; text-align: center; }
@@ -685,8 +679,8 @@ sup { font-size: 0.7em; line-height: 0; }
 .game-split { margin-top: 1.2rem; }
 .answer-h { margin: 1.6rem 0 0.6rem; }
 .game .mini span.on { background: var(--ink-3); }
-.game .mini span.own { background: var(--green); }
-.game .mini-all span.own, .game .mark-row:last-child .mini span.own { background: var(--amber); }
+.game .mini span.own { background: #22c55e; }
+.game .mini-all span.own, .game .mark-row:last-child .mini span.own { background: #f5c518; }
 .mark-checks .check { grid-template-columns: auto 1fr auto; cursor: default; }
 .mark-checks .check:hover, .mark-checks .check:focus-within { border-color: var(--blue-line); }
 .seg { display: inline-flex; border: 1.5px solid var(--line-2); border-radius: 10px; overflow: hidden; flex-wrap: wrap; }
@@ -709,13 +703,6 @@ sup { font-size: 0.7em; line-height: 0; }
 .host-link { margin: 1rem 0 0; color: var(--ink-3); font-size: 0.95rem; }
 .host-link a { color: var(--ink-2); font-weight: 550; }
 
-/* home grid: bright favicon colors for bit 0 and the parity bits */
-.home .bit.role-zero:not(.in-check) { background: #f5c518; border-color: #f5c518; color: #1a1400; box-shadow: 0 2px 0 #a8830a; }
-.home .bit.role-parity:not(.in-check) { background: #22c55e; border-color: #22c55e; color: #04200f; box-shadow: 0 2px 0 #15803d; }
-.home .bit.role-zero:not(.in-check) .bit-i, .home .bit.role-parity:not(.in-check) .bit-i { color: rgba(0, 0, 0, 0.55); }
-.home .bit.role-zero.is-error:not(.in-check), .home .bit.role-parity.is-error:not(.in-check) { box-shadow: 0 0 0 3px var(--red), 0 2px 0 var(--line-2); }
-.home .legend i.parity { background: #22c55e; border-color: #22c55e; }
-.home .legend i.zero { background: #f5c518; border-color: #f5c518; }
 .home .mini span.own { background: #22c55e; }
 .home .mini-all span.own { background: #f5c518; }
 .thanks { padding: 1rem 0 0.5rem; }
@@ -724,3 +711,32 @@ sup { font-size: 0.7em; line-height: 0; }
 .thanks .panel-note { max-width: 60ch; }
 .link-btn { font: inherit; color: var(--ink-2); font-weight: 550; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
 .link-btn:hover { color: var(--ink); }
+
+/* Hv as a matrix equation: H (4 x 16) . v (16 x 1) = counts -> mod 2 */
+.hv-eq { --rh: 2.1rem; --vh: 1.3rem; --hh: 1.5rem; --cw: 1.85rem; display: flex; align-items: center; gap: 0.7rem; width: max-content; padding: 0 0.3rem; font-family: var(--math); }
+.hv-H, .hv-V, .hv-col, .hv-table { position: relative; }
+.hv-H, .hv-V, .hv-col { display: grid; align-items: center; justify-items: center; }
+.hv-H { grid-template-columns: max-content repeat(16, var(--cw)); grid-template-rows: var(--hh) repeat(4, var(--rh)) var(--hh); }
+.hv-V { grid-template-columns: auto var(--cw); grid-template-rows: var(--hh) repeat(16, var(--vh)) var(--hh); }
+.hv-col { grid-template-columns: 2.7rem; grid-template-rows: var(--hh) repeat(4, var(--rh)) var(--hh); }
+.hv-eq .hv-cell { width: 100%; height: 100%; display: grid; place-items: center; font-size: 1.15rem; color: var(--ink-3); }
+.hv-eq .hv-cell.is-one { color: var(--ink-2); }
+.hv-eq .hv-cell.is-on { background: var(--blue-soft); color: var(--ink); }
+.hv-eq .hv-cell.is-target { color: var(--red); font-weight: 700; }
+.hv-V .hv-cell { font-size: 1rem; color: var(--ink-2); }
+.hv-col .hv-cell { color: var(--ink); font-size: 1.2rem; }
+.hv-eq .hv-label { padding: 0 0.9rem 0 0 !important; }
+.hv-eq .hv-idx { align-self: end; padding-bottom: 0.15rem; }
+.hv-vidx { font-family: var(--ui); font-size: 0.66rem; color: var(--ink-3); font-weight: 600; justify-self: end; padding-right: 0.45rem; }
+.hv-cap { font-family: var(--ui); font-size: 0.72rem; color: var(--ink-3); font-weight: 600; align-self: end; padding-bottom: 0.15rem; white-space: nowrap; }
+.hv-cap.m { font-family: var(--math); font-size: 1.2rem; font-weight: 400; color: var(--ink); }
+.hv-op { font-size: 1.5rem; color: var(--ink-2); }
+.hv-op-mod { font-family: var(--ui); font-size: 0.85rem; font-weight: 600; white-space: nowrap; }
+.mat-br { position: absolute; inset: 0; pointer-events: none; }
+.mat-br::before, .mat-br::after { content: ''; position: absolute; top: 0; bottom: 0; width: 7px; border: 2px solid var(--ink-2); }
+.mat-br::before { left: 0; border-right: 0; border-radius: 4px 0 0 4px; }
+.mat-br::after { right: 0; border-left: 0; border-radius: 0 4px 4px 0; }
+.hv-compact .hv-eq { --rh: 1.7rem; --vh: 1.05rem; --hh: 1.3rem; --cw: 1.5rem; }
+.hv-compact .hv-eq .hv-cell { font-size: 1rem; }
+.hv-compact .hv-V .hv-cell { font-size: 0.88rem; }
+.hv-table .mat-br { padding: 0 !important; }

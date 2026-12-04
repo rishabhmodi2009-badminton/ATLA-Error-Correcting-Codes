@@ -13,7 +13,7 @@ Live site: https://rishabhmodi2009-badminton.github.io/ATLA-Error-Correcting-Cod
 | `playground.html` | Flip one, two, or more bits and see when the receiver gets it right and when it gets fooled. Includes the `Hv` matrix view. |
 | `encoder.html` | Build a block from 11 message bits step by step, send it through noise, decode it, and send a whole word. |
 | `practice.html` | Endless auto-checked problems: find the error, be the sender, 0/1/2 errors, compute `Hv`, parity bit patterns, and binary. |
-| `answers.html` | Worked answers for the notes packet, by part and question number. |
+| `answers.html` | Lesson Material and Answers: handwritten answer keys, the final quiz and the notes packet (to be added). |
 
 The site uses one dark theme.
 

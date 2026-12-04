@@ -118,6 +118,10 @@ export function staticH(container, { cols = [] } = {}) {
     table.append(el('div', { class: 'hv-label', text: H_LABELS[r] }));
     row.forEach((h, k) => table.append(el('div', { class: `hv-cell${h ? ' is-one' : ''}${cols.includes(k) ? ' is-col' : ''}`, text: String(h) })));
   });
+  const br = el('div', { class: 'mat-br', 'aria-hidden': 'true' });
+  br.style.gridColumn = '2 / span 16';
+  br.style.gridRow = '2 / span 4';
+  table.append(br);
   scroller.append(table);
   container.append(scroller);
   return table;
