@@ -106,18 +106,6 @@ const b16 = parseBits('0010 1011 1010 1110');
   figure(fig('p2-5'), `Finished block: ${formatBlock(block)}`, (f) => createGrid(f, { bits: block, size: 'sm', label: `Finished block ${formatBlock(block)}` }));
 }
 
-{
-  const b = parseBits('1111 0001 1010 0010');
-  const qs = questionResults(b);
-  const failing = qs.filter((q) => q.fails).map((q) => q.id);
-  const n = countOnes(b, ALL);
-  const d = diagnose(b);
-  fig('p2-6-text').innerHTML = `<ol>${checksText(b)}</ol>`
-    + `<p>Failing questions: <b>${failing.join(', ')}</b>. The whole block has ${ones(n)}, which is <b>${n % 2 ? 'odd' : 'even'}</b>.</p>`
-    + `<p>Some questions fail but the block is even, so the receiver concludes <b>${d.type === 'double' ? 'two errors' : d.type}</b>. It can detect them, but it can't fix them, so it asks for the block again.</p>`;
-  blockWithChecks('p2-6', b);
-}
-
 /* ---------- Part 3 ---------- */
 fig('p3-1-text').innerHTML = `<div class="h-rows">${H.map((row, i) => `<span>${H_LABELS[i]}</span><span class="m up">${row.join('').replace(/(.{4})(?=.)/g, '$1 ')}</span>`).join('')}</div>`;
 staticH(fig('p3-1'));
