@@ -692,6 +692,14 @@ sup { font-size: 0.7em; line-height: 0; }
 .result > div:first-child { flex: 1 1 22rem; }
 .result p { margin: 0.5rem 0 0; color: var(--ink-2); }
 .result.is-wrong { border-left-color: var(--red); }
+.msg-map { display: flex; flex-wrap: wrap; gap: 6px; margin: 1rem 0 0; }
+.msg-map span { display: grid; justify-items: center; gap: 2px; }
+.msg-map b { font-family: var(--math); font-weight: 400; font-size: 1.4rem; width: 2.2rem; height: 2.4rem; display: grid; place-items: center; border: 1.5px solid var(--line-2); border-radius: 8px; background: var(--surface); }
+.msg-map small { font-size: 0.72rem; color: var(--ink-3); font-weight: 600; }
+.round-score { margin: 1rem 0 0; color: var(--ink); }
+.rank-table { margin-top: 1.6rem; }
+.rank-table h3 { margin: 0; }
+.rank-table tr.is-me td { color: var(--ink); font-weight: 650; background: var(--hover); }
 .join-url { font-size: 1.15rem; color: var(--ink-2); margin: 0 0 1rem; }
 .join-url b { color: var(--ink); }
 .host-table { margin-top: 1.2rem; overflow-x: auto; }

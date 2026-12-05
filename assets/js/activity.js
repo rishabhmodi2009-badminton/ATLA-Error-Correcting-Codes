@@ -1,5 +1,5 @@
 // Sending and Receiving Activity: a live class game backed by the atla-game worker.
-import { QUESTIONS, covered, questionResults, wholeParity } from './hamming.js';
+import { DATA, PARITY, QUESTIONS, covered, questionResults, wholeParity } from './hamming.js';
 import { createGrid, miniCoverage } from './grid.js';
 import { $, el } from './ui.js';
 
@@ -29,6 +29,8 @@ const store = {
 
 const joinList = (a) => (a.length <= 1 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
 const bitsText = (list) => (list.length === 1 ? `bit ${list[0]}` : `bits ${joinList(list)}`);
+const clock = (ms) => { const s = Math.round(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+const LOCKED = [0, ...PARITY];
 
 // ---------- clock ----------
 let offset = 0;
@@ -98,11 +100,62 @@ function head(step, title, st) {
     timer());
 }
 
+function encodeFeedback(me) {
+  const e = me.enc;
+  if (e.missed) return 'Time ran out before you sent your block, so here is the correct one.';
+  if (!e.errors.length) return 'Your block is right.';
+  const what = e.errors.map((k) => `bit ${k} should be ${me.block[k]}`);
+  return e.errors.length === 1
+    ? `You made an error (${what[0]}), but I fixed it for you this time.`
+    : `You made ${e.errors.length} errors (${joinList(what)}), but I fixed them for you this time.`;
+}
+
+function encodeView(st) {
+  return () => {
+    const me = st.me;
+    const saveKey = `atla-enc-${session.pid}-${st.round}`;
+    const grid = createGrid(el('div'), { bits: store.get(saveKey) || new Array(16).fill(0), size: 'md', clickable: true, label: 'Your block. Tap a bit to switch it between 0 and 1.' });
+    grid.onChange((bits) => store.set(saveKey, bits));
+    const msg = el('div', { class: 'msg-map', role: 'img', 'aria-label': `Your message: ${me.msg.join('')}` },
+      ...me.msg.map((v, i) => el('span', {}, el('b', { text: String(v) }), el('small', { text: `bit ${DATA[i]}` }))));
+    const err = el('p', { class: 'form-err', role: 'alert' });
+    const done = el('button', { type: 'button', class: 'btn', text: 'Send my block' });
+    done.addEventListener('click', async () => {
+      done.disabled = true;
+      try { await api('/encode', { ...session, block: grid.bits }); poll(); } catch (e) { err.textContent = e.message; done.disabled = false; }
+    });
+    root.append(
+      head('Part 1 · Build', 'Turn your message into a block', st),
+      el('p', { class: 'panel-note', text: 'Here are your 11 message bits. Put each one in the position under it. Then set each parity bit (green) so its question counts an even number of 1s, and set bit 0 (yellow) last so the whole block is even.' }),
+      msg,
+      el('div', { class: 'game-board' }, grid.el),
+      err,
+      el('div', { class: 'btn-row' }, done),
+    );
+  };
+}
+
+function builtView(st) {
+  return () => {
+    const me = st.me;
+    const grid = createGrid(el('div'), { bits: me.block, size: 'sm', label: 'Your block' });
+    if (!me.enc.missed) grid.mark('is-error', me.enc.errors);
+    const count = el('p', { class: 'game-count' });
+    root.append(
+      head('Part 1 · Build', 'Block sent', st),
+      el('p', { class: 'panel-note', text: encodeFeedback(me) }),
+      el('div', { class: 'game-board' }, grid.el),
+      count,
+    );
+    return { count };
+  };
+}
+
 function sendView(st) {
   return () => {
     const me = st.me;
     let flips = me.flips.slice();
-    const grid = createGrid(el('div'), { bits: me.block.map((x, k) => (me.flips.includes(k) ? x ^ 1 : x)), size: 'md', clickable: true, label: 'Your block. Tap a bit to flip it.', onClick: (k, g) => {
+    const grid = createGrid(el('div'), { bits: me.block.map((x, k) => (me.flips.includes(k) ? x ^ 1 : x)), size: 'md', clickable: true, label: 'Your block. Tap a message bit to flip it.', onClick: (k, g) => {
       if (flips.includes(k)) flips = flips.filter((x) => x !== k);
       else if (flips.length < 2) flips.push(k);
       else { note.textContent = 'You can flip at most 2 bits. Tap a flipped bit to undo it.'; return; }
@@ -110,6 +163,10 @@ function sendView(st) {
       paint();
       save();
     } });
+    grid.lock(LOCKED);
+    grid.tiles.forEach((t, k) => {
+      if (LOCKED.includes(k)) t.addEventListener('click', () => { note.textContent = 'Parity bits and bit 0 are locked. Flip message bits only.'; });
+    });
     const note = el('p', { class: 'flip-note', 'aria-live': 'polite' });
     const done = el('button', { type: 'button', class: 'btn', text: 'Done' });
     function paint() {
@@ -125,9 +182,9 @@ function sendView(st) {
     });
     paint();
     root.append(
-      head('Part 1 · Send', 'Mess up the block, or don\'t', st),
-      el('p', { class: 'panel-note', text: 'This is a valid block. You are the noise: flip zero, one or two bits, then press Done. Someone else will get your block and try to work out what you did.' }),
-      el('div', { class: 'game-board' }, grid.el.parentNode || grid.el),
+      head('Part 2 · Send', 'Mess up the block, or don\'t', st),
+      el('p', { class: 'panel-note', text: `${encodeFeedback(me)} Now you are the noise: flip zero, one or two message bits, then press Done. Someone else will get your block and try to work out what you did.` }),
+      el('div', { class: 'game-board' }, grid.el),
       note,
       el('div', { class: 'btn-row' }, done),
     );
@@ -210,7 +267,7 @@ function receiveView(st) {
       } catch (e) { err.textContent = e.message; done.disabled = false; }
     });
     root.append(
-      head('Part 2 · Receive', `${me.from} sent you this block. Did they change anything?`, st),
+      head('Part 3 · Check', `${me.from} sent you this block. Did they change anything?`, st),
       el('p', { class: 'panel-note', text: 'Run the checks: hover or tap a question to see its bits, and mark what you find. If there is one error, fix it.' }),
       el('div', { class: 'split game-split' },
         el('div', {}, grid.el),
@@ -245,11 +302,6 @@ function resultView(st) {
   return () => {
     const me = st.me;
     const r = me.result;
-    const sc = store.get('atla-score');
-    const score = sc && sc.gameId === st.gameId ? sc : { gameId: st.gameId, rounds: {} };
-    score.name = me.name;
-    score.rounds[st.round] = r.correct;
-    store.set('atla-score', score);
     const grid = createGrid(el('div'), { bits: me.received, size: 'sm', label: 'The block you received' });
     grid.mark('is-error', r.flips);
     const marks = store.get(`atla-marks-${session.pid}-${st.round}`) || {};
@@ -270,19 +322,36 @@ function resultView(st) {
         grid.el),
       summary,
     );
+    if (st.phase === 'results' && me.round) {
+      const built = me.enc.missed ? 'ran out of time' : me.round.built ? 'right' : 'fixed for you';
+      root.append(el('p', { class: 'round-score', text: `This round: building ${built}, checking ${me.round.checked ? 'right' : 'wrong'}. ${me.round.points} of 2 points in ${clock(me.round.ms)}.` }));
+    }
+    if (st.ranking) root.append(rankingTable(st.ranking, session.pid));
     return { summary };
   };
 }
 
+function rankingTable(ranking, mine) {
+  const top = ranking.filter((r) => r.rank <= 10 || r.id === mine);
+  return el('div', { class: 'host-table rank-table' },
+    el('h3', { class: 'h3-size', text: 'Rankings' }),
+    el('p', { class: 'flip-note', text: 'Most points first (1 for building your block right, 1 for checking yours right, every round). Ties go to whoever was faster.' }),
+    el('table', {},
+      el('thead', {}, el('tr', {}, ...['#', 'Player', 'Points', 'Time'].map((h) => el('th', { text: h })))),
+      el('tbody', {}, ...top.map((r) => {
+        const tr = el('tr', {}, el('td', { text: String(r.rank) }), el('td', { text: r.name }), el('td', { text: `${r.points} of ${r.possible}` }), el('td', { text: clock(r.ms) }));
+        if (r.id === mine) tr.classList.add('is-me');
+        return tr;
+      }))));
+}
+
 function thanksView(sc) {
   return () => {
-    const results = Object.values(sc.rounds);
-    const right = results.filter(Boolean).length;
     root.append(
       el('div', { class: 'thanks' },
         el('h2', { text: `Thanks for playing, ${sc.name}!` }),
-        results.length ? el('p', { class: 'thanks-score', text: `You got ${right} of ${results.length} ${results.length === 1 ? 'block' : 'blocks'} right.` }) : null,
-        el('p', { class: 'panel-note', text: 'Every block you checked came down to four parity checks, or one product, Hv (mod 2). That is all a receiver needs to find and fix a flipped bit.' }),
+        sc.rank ? el('p', { class: 'thanks-score', text: `You finished #${sc.rank} of ${sc.of}, with ${sc.points} of ${sc.possible} points in ${clock(sc.ms)}.` }) : null,
+        el('p', { class: 'panel-note', text: 'Every block you built and checked came down to four parity checks, or one product, Hv (mod 2). That is all a receiver needs to find and fix a flipped bit.' }),
         el('div', { class: 'btn-row' },
           el('a', { class: 'btn', href: 'practice.html', text: 'Keep practicing' }),
           el('a', { class: 'btn quiet', href: 'index.html', text: 'Back to home' }))),
@@ -316,23 +385,31 @@ async function poll(extra) {
   store.set('atla-thanks', null);
   if (!session || !st.me) {
     show(`join-${st.gameId}`, joinView(st));
-    paintCount(st.phase === 'lobby' || st.phase === 'send' ? `${st.players} ${st.players === 1 ? 'player has' : 'players have'} joined.` : 'A round is going on now. Join and you\'ll be in the next one.');
+    paintCount(st.phase === 'lobby' || st.phase === 'encode' ? `${st.players} ${st.players === 1 ? 'player has' : 'players have'} joined.` : 'A round is going on now. Join and you\'ll be in the next one.');
     return;
   }
   const me = st.me;
   const k = `${st.gameId}-${st.round}-${st.phase}`;
   if (st.phase === 'lobby') { show(k, waitView(`You're in as ${me.name}`, st, 'Waiting for the round to start')); return paintCount(`${st.players} ${st.players === 1 ? 'player' : 'players'} in the game.`); }
   if (!me.inRound) return show(`${k}-out`, message(`You're in as ${me.name}`, 'This round started before you joined. You\'ll be in the next one when your teacher starts it.'));
+  if (st.phase === 'encode') {
+    if (!me.enc) return show(k, encodeView(st));
+    show(`${k}-done`, builtView(st));
+    return paintCount(`Waiting for everyone else: ${st.done} of ${st.inRound} done.`);
+  }
   if (st.phase === 'send') {
     if (!me.sendDone) return show(k, sendView(st));
-    show(`${k}-done`, waitView('Block sent', st, 'Part 1 · Send'));
-    return paintCount(`Waiting for everyone else: ${st.done} of ${st.players} done.`);
+    show(`${k}-done`, waitView('Block sent', st, 'Part 2 · Send'));
+    return paintCount(`Waiting for everyone else: ${st.done} of ${st.inRound} done.`);
   }
   if (!me.received) return show(`${k}-none`, message('This round is over for you', 'You\'ll be in the next one.'));
   if (!me.result) return show(k, receiveView(st));
   show(`${k}-result`, resultView(st));
-  if (st.phase === 'results' && st.summary) paintCount(`Round over: ${st.summary.right} of ${st.summary.total} got their block right.`);
-  else paintCount(`Waiting for the others to finish: ${st.done} of ${st.players} done.`);
+  if (st.phase === 'results') {
+    const r = st.ranking.find((x) => x.id === session.pid);
+    if (r) store.set('atla-score', { gameId: st.gameId, name: me.name, rank: r.rank, of: st.ranking.length, points: r.points, possible: r.possible, ms: r.ms });
+    paintCount(r ? `You're #${r.rank} of ${st.ranking.length} so far.` : '');
+  } else paintCount(`Waiting for the others to finish: ${st.done} of ${st.inRound} done.`);
 }
 
 function paintCount(text) {
@@ -375,11 +452,12 @@ function hostLogin(errText = '') {
 
 const STATUS = {
   lobby: () => 'Joined',
+  encode: (p) => (!p.inRound ? 'Next round' : p.built ? 'Built' : 'Building…'),
   send: (p) => (!p.inRound ? 'Next round' : p.sendDone ? `Sent (${p.flips.length} ${p.flips.length === 1 ? 'flip' : 'flips'})` : 'Flipping…'),
   receive: (p) => (!p.inRound ? 'Next round' : p.result ? (p.result.correct ? 'Right' : 'Wrong') : 'Checking…'),
-  results: (p) => (!p.result ? 'Next round' : !p.result.answer ? 'No answer' : p.result.correct ? 'Right' : 'Wrong'),
 };
 const TRUTH = { none: 'no flips', one: 'one flip', two: 'two flips' };
+const BUILT = (p) => (!p.enc ? '' : p.enc.missed ? 'Out of time' : p.enc.errors.length ? `Fixed (${bitsText(p.enc.errors)})` : 'Right');
 
 function renderHost(st) {
   const key = `host-${st.gameId}-${st.round}-${st.phase}`;
@@ -390,10 +468,10 @@ function renderHost(st) {
       b.addEventListener('click', () => { b.disabled = true; hostPoll(action); });
       actions.append(b);
     };
-    const title = { closed: 'No game running', lobby: 'Waiting for players', send: 'Part 1 · Send', receive: 'Part 2 · Receive', results: `Round ${st.round} results` }[st.phase];
+    const title = { closed: 'No game running', lobby: 'Waiting for players', encode: 'Part 1 · Build', send: 'Part 2 · Send', receive: 'Part 3 · Check', results: `Round ${st.round} results` }[st.phase];
     if (st.phase === 'closed') add('Open a game', 'open');
     if (st.phase === 'lobby') add('Start round', 'start');
-    if (st.phase === 'send' || st.phase === 'receive') add('End this part now', 'skip');
+    if (['encode', 'send', 'receive'].includes(st.phase)) add('End this part now', 'skip');
     if (st.phase === 'results') add('Start another round', 'start');
     if (st.phase !== 'closed') add('Close game', 'close', true);
     const joinUrl = location.href.split('?')[0];
@@ -405,27 +483,29 @@ function renderHost(st) {
       el('div', { class: 'host-table' }),
     );
   });
-  const done = st.players.filter((p) => (st.phase === 'send' ? p.sendDone : p.answered)).length;
-  const inRound = st.players.filter((p) => p.inRound).length;
+  const inRound = st.players.filter((p) => p.inRound);
+  const done = inRound.filter((p) => ({ encode: p.built, send: p.sendDone, receive: p.answered })[st.phase]).length;
   const count = root.querySelector('.game-count');
-  const graded = st.players.filter((p) => p.result);
-  if (st.phase === 'lobby' || st.phase === 'closed') count.textContent = st.phase === 'lobby' ? `${st.players.length} joined` : '';
-  else if (st.phase === 'results') count.textContent = `${graded.filter((p) => p.result.correct).length} of ${graded.length} got it right.`;
-  else count.textContent = `${done} of ${inRound} done`;
+  if (st.phase === 'lobby') count.textContent = `${st.players.length} joined`;
+  else if (st.phase === 'results') count.textContent = `${inRound.filter((p) => p.round && p.round.built).length} of ${inRound.length} built their block right. ${inRound.filter((p) => p.round && p.round.checked).length} of ${inRound.length} checked theirs right.`;
+  else if (st.phase === 'closed') count.textContent = '';
+  else count.textContent = `${done} of ${inRound.length} done`;
   const table = root.querySelector('.host-table');
   const showRes = st.phase === 'results';
-  const rows = st.players.map((p) => {
-    const tr = el('tr', {},
-      el('td', { text: p.name }),
-      el('td', { text: STATUS[st.phase] ? STATUS[st.phase](p) : '' }));
-    if (showRes) {
-      const r = p.result;
-      tr.append(el('td', { text: r ? r.from : '' }), el('td', { text: r ? `${TRUTH[r.truth]}${r.flips.length ? ` (${bitsText([...r.flips].sort((a, b) => a - b))})` : ''}` : '' }));
+  const players = showRes ? st.players.slice().sort((a, b) => (a.rank || 1e9) - (b.rank || 1e9)) : st.players;
+  const headCells = showRes ? ['#', 'Player', 'Built', 'Checked', 'Points', 'Time'] : ['Player', 'Status'];
+  const rows = players.map((p) => {
+    if (!showRes) {
+      const tr = el('tr', {}, el('td', { text: p.name }), el('td', { text: STATUS[st.phase] ? STATUS[st.phase](p) : '' }));
+      tr.classList.toggle('is-wrong', st.phase === 'receive' && !!(p.result && !p.result.correct));
+      return tr;
     }
-    if (showRes || st.phase === 'receive') tr.classList.toggle('is-wrong', !!(p.result && !p.result.correct && (showRes || p.answered)));
-    return tr;
+    const r = p.result;
+    const checked = !r ? '' : `${r.correct ? 'Right' : r.answer ? 'Wrong' : 'No answer'} (${TRUTH[r.truth]}${r.flips.length ? `: ${bitsText([...r.flips].sort((a, b) => a - b))}` : ''})`;
+    return el('tr', {},
+      el('td', { text: p.rank ? String(p.rank) : '' }), el('td', { text: p.name }), el('td', { text: BUILT(p) }), el('td', { text: checked }),
+      el('td', { text: p.total && p.total.possible ? `${p.total.points} of ${p.total.possible}` : '' }), el('td', { text: p.total && p.total.possible ? clock(p.total.ms) : '' }));
   });
-  const headCells = ['Player', 'Status'].concat(showRes ? ['Got a block from', 'What they did'] : []);
   table.replaceChildren(rows.length ? el('table', {}, el('thead', {}, el('tr', {}, ...headCells.map((h) => el('th', { text: h })))), el('tbody', {}, ...rows)) : '');
 }
 
