@@ -1,5 +1,5 @@
 // Sending and Receiving Activity: a live class game backed by the atla-game worker.
-import { DATA, PARITY, QUESTIONS, covered, questionResults, wholeParity } from './hamming.js';
+import { PARITY, QUESTIONS, covered, questionResults, wholeParity } from './hamming.js';
 import { createGrid, miniCoverage } from './grid.js';
 import { $, el } from './ui.js';
 
@@ -100,6 +100,19 @@ function head(step, title, st) {
     timer());
 }
 
+function hintButton(text) {
+  const box = el('p', { class: 'hint', hidden: '' });
+  const btn = el('button', { type: 'button', class: 'btn quiet', text: 'Hint' });
+  btn.addEventListener('click', () => { box.hidden = false; box.textContent = text; btn.hidden = true; });
+  return { btn, box };
+}
+
+const HINTS = {
+  encode: 'Message bits go, in order, into every spot that is not a parity bit: skip bit 0 (yellow) and bits 1, 2, 4 and 8 (green). Then set each green bit so its question counts an even number of 1s: Q1 is the odd columns, Q2 the right half, Q3 the odd rows, Q4 the bottom half. Set bit 0 last, so the whole block has an even number of 1s.',
+  send: 'Tap a white bit to flip it, and tap it again to undo. The green and yellow bits are locked. Flip none, one or two, then press Done. Two flips are the hardest for the receiver: they can tell something is wrong, but not where.',
+  check: 'Tap each question to see its bits and count the 1s: even passes, odd fails. Then count the 1s in the whole block. All pass and even: no error. Odd: one error. Add up the parity bits (1, 2, 4, 8) of the questions that fail to get its position, or it is bit 0 if they all pass. Some fail but the whole block is even: two errors.',
+};
+
 function encodeFeedback(me) {
   const e = me.enc;
   if (e.missed) return 'Time ran out before you sent your block, so here is the correct one.';
@@ -117,20 +130,22 @@ function encodeView(st) {
     const grid = createGrid(el('div'), { bits: store.get(saveKey) || new Array(16).fill(0), size: 'md', clickable: true, label: 'Your block. Tap a bit to switch it between 0 and 1.' });
     grid.onChange((bits) => store.set(saveKey, bits));
     const msg = el('div', { class: 'msg-map', role: 'img', 'aria-label': `Your message: ${me.msg.join('')}` },
-      ...me.msg.map((v, i) => el('span', {}, el('b', { text: String(v) }), el('small', { text: `bit ${DATA[i]}` }))));
+      ...me.msg.map((v) => el('b', { text: String(v) })));
     const err = el('p', { class: 'form-err', role: 'alert' });
     const done = el('button', { type: 'button', class: 'btn', text: 'Send my block' });
+    const help = hintButton(HINTS.encode);
     done.addEventListener('click', async () => {
       done.disabled = true;
       try { await api('/encode', { ...session, block: grid.bits }); poll(); } catch (e) { err.textContent = e.message; done.disabled = false; }
     });
     root.append(
-      head('Part 1 · Build', 'Turn your message into a block', st),
-      el('p', { class: 'panel-note', text: 'Here are your 11 message bits. Put each one in the position under it. Then set each parity bit (green) so its question counts an even number of 1s, and set bit 0 (yellow) last so the whole block is even.' }),
+      head('Part 1 · Build', 'Build your block', st),
+      el('p', { class: 'panel-note', text: 'This is your 11-bit message chunk. In this round you are creating your block with this 11-bit message chunk, then setting the parity bits. Tap a bit to switch it between 0 and 1.' }),
       msg,
       el('div', { class: 'game-board' }, grid.el),
       err,
-      el('div', { class: 'btn-row' }, done),
+      el('div', { class: 'btn-row' }, done, help.btn),
+      help.box,
     );
   };
 }
@@ -168,6 +183,7 @@ function sendView(st) {
       if (LOCKED.includes(k)) t.addEventListener('click', () => { note.textContent = 'Parity bits and bit 0 are locked. Flip message bits only.'; });
     });
     const note = el('p', { class: 'flip-note', 'aria-live': 'polite' });
+    const help = hintButton(HINTS.send);
     const done = el('button', { type: 'button', class: 'btn', text: 'Done' });
     function paint() {
       grid.mark('was-flipped', flips);
@@ -186,7 +202,8 @@ function sendView(st) {
       el('p', { class: 'panel-note', text: `${encodeFeedback(me)} Now you are the noise: flip zero, one or two message bits, then press Done. Someone else will get your block and try to work out what you did.` }),
       el('div', { class: 'game-board' }, grid.el),
       note,
-      el('div', { class: 'btn-row' }, done),
+      el('div', { class: 'btn-row' }, done, help.btn),
+      help.box,
     );
   };
 }
@@ -253,6 +270,7 @@ function receiveView(st) {
     });
     const hint = el('p', { class: 'flip-note' });
     const err = el('p', { class: 'form-err', role: 'alert' });
+    const help = hintButton(HINTS.check);
     const done = el('button', { type: 'button', class: 'btn', text: 'Done' });
     done.addEventListener('click', async () => {
       const c = changed();
@@ -274,7 +292,8 @@ function receiveView(st) {
         el('div', {}, checks.el)),
       el('h3', { class: 'h3-size answer-h', text: 'Your answer' }),
       picks, hint, err,
-      el('div', { class: 'btn-row' }, done),
+      el('div', { class: 'btn-row' }, done, help.btn),
+      help.box,
     );
   };
 }

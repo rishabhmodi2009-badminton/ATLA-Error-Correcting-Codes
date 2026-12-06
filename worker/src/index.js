@@ -3,7 +3,7 @@
 // Each round: build (encode a message), send (flip data bits), receive (check someone's block), results.
 import { DurableObject } from 'cloudflare:workers';
 
-const MS = { encode: 180_000, send: 30_000, receive: 120_000 };
+const MS = { encode: 150_000, send: 30_000, receive: 120_000 };
 const PARITY = [1, 2, 4, 8];
 const DATA = [3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15];
 
