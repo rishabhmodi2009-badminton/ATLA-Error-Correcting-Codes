@@ -247,8 +247,9 @@ const TYPES = {
   },
 
   pattern() {
-    const size = pick([16, 32, 64]);
-    const powers = []; for (let p = 1; p < size; p *= 2) powers.push(p);
+    // Small blocks only, and no parity bit 1 in a 32-bit block: too many bits to pick.
+    const size = pick([16, 32]);
+    const powers = []; for (let p = size === 16 ? 1 : 2; p < size; p *= 2) powers.push(p);
     const p = pick(powers);
     const cov = covered(p, size);
     let strip; let input;
@@ -266,11 +267,29 @@ const TYPES = {
     };
     return {
       title: 'Parity bit pattern',
-      ask: `In a ${size}-bit block (bits 0 to ${size - 1}), which bits does <b>parity bit ${p}</b> check? Include bit ${p} itself. You can type a list and ranges, like <span class="m up">8-15, 24-31</span>.`,
+      ask: `In a ${size}-bit block (bits 0 to ${size - 1}), which bits does <b>parity bit ${p}</b> check? Include bit ${p} itself. Tap the bits in the diagram, or type a list and ranges, like <span class="m up">8-15, 24-31</span>.`,
       mount(visual, inputs) {
         strip = patternStrip(size, p, { reveal: false });
-        visual.append(strip.el, el('p', { class: 'note-line', text: `Green: parity bit ${p}. After you check, blue shows the bits it checks.` }));
+        visual.append(strip.el, el('p', { class: 'note-line', text: `Green: parity bit ${p}. Tap bits to pick them. After you check, blue shows the bits it checks.` }));
         input = el('input', { type: 'text', id: 'pat-in', class: 'wide-in', autocomplete: 'off', spellcheck: 'false', placeholder: 'e.g. 4-7, 12-15' });
+        // Tapping a cell and typing in the box stay in step.
+        const paint = (list) => strip.cells.forEach((c, k) => { c.className = k === p ? 'par' : ''; if (list.includes(k)) c.classList.add('picked'); });
+        strip.el.classList.add('is-pickable');
+        strip.el.setAttribute('role', 'group');
+        strip.el.setAttribute('aria-label', `Bits 0 to ${size - 1}. Tap a bit to pick it.`);
+        strip.cells.forEach((c, k) => {
+          c.setAttribute('role', 'button');
+          c.tabIndex = 0;
+          const toggle = () => {
+            const now = parseList(input.value) || [];
+            const next = now.includes(k) ? now.filter((x) => x !== k) : [...now, k].sort((a, b) => a - b);
+            input.value = rangeText(next).replace(/ to /g, '-');
+            paint(next);
+          };
+          c.addEventListener('click', toggle);
+          c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+        });
+        input.addEventListener('input', () => paint(parseList(input.value) || []));
         inputs.append(el('div', { class: 'field' }, el('label', { for: 'pat-in', text: `Bits parity bit ${p} checks` }), input));
       },
       check() {
