@@ -78,20 +78,6 @@ with server(), browser() as b:
         ok(not errors, f'playground {w}: no console errors {errors}')
         ctx.close()
 
-    # ---------- learn ----------
-    ctx, pg, errors = open_page(b, 'learn.html')
-    v = pg.locator('[data-fig=try-verdict]')
-    ok('One error at bit 7' in v.inner_text(), 'learn: try-it block starts with an error at bit 7')
-    pg.click('[data-fig=try-verdict] .btn.fix'); pg.wait_for_timeout(300)
-    ok(v.inner_text().startswith('No error'), 'learn: try-it fix works')
-    ok('points to bit 12' in pg.inner_text('[data-fig=hv-view] .hv-result'), 'learn: Hv demo starts pointing at 12')
-    tile(pg, '[data-fig=hv-grid]', 12).click(); pg.wait_for_timeout(300)
-    ok('valid block' in pg.inner_text('[data-fig=hv-view] .hv-result'), 'learn: flipping 12 back gives a valid block')
-    ok(pg.evaluate("[...document.querySelectorAll('[data-fig=two-errors] .bit.was-flipped')].map(t=>+t.dataset.k).join()") == '3,5', 'learn: two-error figure marks 3 and 5')
-    pg.click('.toc a[href="#matrix"]'); pg.wait_for_timeout(600)
-    ok(pg.get_attribute('.toc a[href="#matrix"]', 'aria-current') == 'true', 'learn: toc marks the section in view')
-    ok(not errors, f'learn: no console errors {errors}')
-    ctx.close()
 
 
 fails = [m for c, m in results if not c]

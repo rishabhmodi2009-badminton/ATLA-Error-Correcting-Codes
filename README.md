@@ -9,7 +9,6 @@ Live site: https://rishabhmodi2009-badminton.github.io/ATLA-Error-Correcting-Cod
 | Page | What it does |
 | --- | --- |
 | `index.html` | A live 16-bit block. Flip any bit and watch Hamming's 4 questions find it. |
-| `learn.html` | The whole lesson on one page: copies vs parity, the 16-bit block, scaling up, the parity bit pattern, bit 0 and extended Hamming, and the parity-check matrix `H`. |
 | `playground.html` | Flip one, two, or more bits and see when the receiver gets it right and when it gets fooled. Includes the `Hv` matrix view. |
 | `encoder.html` | Build a block from 11 message bits step by step, send it through noise, decode it, and send a whole word. |
 | `practice.html` | Endless auto-checked problems: find the error, be the sender, 0/1/2 errors, compute `Hv`, parity bit patterns, and binary. |

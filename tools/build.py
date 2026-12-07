@@ -1,10 +1,9 @@
 import pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = pathlib.Path(__file__).resolve().parent / 'pages'
-NAV = [('index.html','Home'),('learn.html','Learn'),('playground.html','Playground'),('encoder.html','Encoder'),('practice.html','Practice'),('activity.html','Activity'),('answers.html','Lesson Material and Answers')]
+NAV = [('index.html','Home'),('playground.html','Playground'),('encoder.html','Encoder'),('practice.html','Practice'),('activity.html','Activity'),('answers.html','Lesson Material and Answers')]
 PAGES = {
  'index.html': ('Hamming Codes: flip a bit, find the error', 'Interactive study site for Hamming codes and the parity-check matrix, made for an Advanced Topics: Linear Algebra masterclass.', 'home.js'),
- 'learn.html': ('Learn | Hamming Codes', 'The whole Hamming codes lesson on one page: parity checks, Hamming\'s 4 questions, extended Hamming, and the parity-check matrix H.', 'learn.js'),
  'playground.html': ('Playground | Hamming Codes', 'Flip bits in a 16-bit block and watch the parity checks and Hv update live.', 'playground.js'),
  'encoder.html': ('Encoder | Hamming Codes', 'Turn 11 message bits into a 16-bit Hamming block, send it through noise, and decode it.', 'encoder.js'),
  'practice.html': ('Practice | Hamming Codes', 'Auto-checked Hamming code practice problems: find the error, encode, Hv, and more.', 'practice.js'),

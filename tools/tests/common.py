@@ -5,7 +5,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SHOTS = os.environ.get('SHOTS', '/tmp/site-shots')
 PORT = 8765
 BASE = f'http://127.0.0.1:{PORT}/'
-PAGES = ['index.html', 'learn.html', 'playground.html', 'encoder.html', 'practice.html', 'answers.html']
+PAGES = ['index.html', 'playground.html', 'encoder.html', 'practice.html', 'answers.html']
 
 @contextlib.contextmanager
 def server():
