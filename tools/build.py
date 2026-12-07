@@ -8,7 +8,7 @@ PAGES = {
  'playground.html': ('Playground | Hamming Codes', 'Flip bits in a 16-bit block and watch the parity checks and Hv update live.', 'playground.js'),
  'encoder.html': ('Encoder | Hamming Codes', 'Turn 11 message bits into a 16-bit Hamming block, send it through noise, and decode it.', 'encoder.js'),
  'practice.html': ('Practice | Hamming Codes', 'Auto-checked Hamming code practice problems: find the error, encode, Hv, and more.', 'practice.js'),
- 'activity.html': ('Sending and Receiving Activity | Hamming Codes', 'A live class game: flip bits in a block, then find and fix the errors in someone else\'s block.', 'activity.js'),
+ 'activity.html': ('Sending and Receiving Activity | Hamming Codes', 'Build a Hamming block from an 11-bit message, then find and fix the errors in a noisy block. Play solo or in a group with a join code.', 'activity.js'),
  'answers.html': ('Lesson Material and Answers | Hamming Codes', 'Answer keys, the final quiz and the notes packet for the Error-Correcting Codes lesson.', None),
 }
 ROLE = lambda k: 'z' if k==0 else 'p' if k in (1,2,4,8) else 'd'
@@ -33,7 +33,7 @@ def page(fname, body):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=15">
+  <link rel="stylesheet" href="assets/css/style.css?v=16">
 {script}</head>
 <body>
   <header class="site-head">

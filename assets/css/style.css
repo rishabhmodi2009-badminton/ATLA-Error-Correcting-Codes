@@ -747,6 +747,19 @@ sup { font-size: 0.7em; line-height: 0; }
 .hv-compact .hv-V .hv-cell { font-size: 0.88rem; }
 .hv-table .mat-br { padding: 0 !important; }
 
+/* game menu, codes and pause */
+.menu { display: grid; gap: 2rem; }
+.menu > div + div { padding-top: 1.6rem; border-top: 1.5px solid var(--line); }
+.join-row input.code-input { flex: 0 0 7.5rem; text-transform: uppercase; letter-spacing: 0.2em; font-weight: 650; text-align: center; }
+.code-box { margin: 0 0 1.2rem; }
+.code-box .join-url { margin: 0; }
+.big-code { margin: 0.2rem 0 0; font-size: clamp(3rem, 9vw, 5rem); font-weight: 700; letter-spacing: 0.18em; line-height: 1.1; color: var(--ink); }
+.solo-bar { margin-top: 1rem; }
+.solo-bar:empty { display: none; }
+.game.is-paused { position: relative; }
+.game.is-paused > * { visibility: hidden; }
+.game.is-paused::after { content: 'Paused'; position: absolute; inset: 0; display: grid; place-items: center; font-size: 2rem; font-weight: 650; color: var(--ink-2); }
+
 /* ---------- lesson material ---------- */
 .materials { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--line); }
 .mat-item { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.8rem 2rem; padding: 1.1rem 0; border-bottom: 1.5px solid var(--line); }
