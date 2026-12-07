@@ -56,6 +56,17 @@ export function showError(grid, bits) {
 /** Positions where two blocks differ. */
 export const diff = (a, b) => a.map((x, k) => (x !== b[k] ? k : null)).filter((k) => k !== null);
 
+/** The lesson stops at two flips: a grid onClick that refuses a third flip away from the sent block. */
+export const MAX_FLIPS = 2;
+export const TOO_MANY = 'The lesson stops at two flips. Tap a flipped bit to undo it first.';
+export function limitFlips(getBase, onBlocked) {
+  return (k, g) => {
+    const d = diff(g.bits, getBase());
+    if (!d.includes(k) && d.length >= MAX_FLIPS) { onBlocked(); return; }
+    g.flip(k);
+  };
+}
+
 /** A row of plain bit tiles. items: [{ v, cls }] or numbers. */
 export function bitRow(items, { label = 'Bits' } = {}) {
   const row = el('div', { class: 'bit-row', role: 'img', 'aria-label': label });

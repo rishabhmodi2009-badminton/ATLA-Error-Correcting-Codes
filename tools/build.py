@@ -47,6 +47,7 @@ def page(fname, body):
   <footer class="site-foot">
     <div class="wrap">
       <p>Made by Vihaan, Rishabh and HJ for the Advanced Topics: Linear Algebra masterclass. The idea of the 4 questions follows 3Blue1Brown's <a href="https://www.youtube.com/watch?v=X8jsijhllIA">How to send a self-correcting message (Hamming codes)</a>.</p>
+      <p>Questions? Email <a href="mailto:modi48775@sas.edu.sg">modi48775@sas.edu.sg</a>.</p>
       <p><a href="answers.html">Lesson material and answers</a></p>
     </div>
   </footer>

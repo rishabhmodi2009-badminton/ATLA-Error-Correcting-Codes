@@ -2,11 +2,12 @@
 import { parseBits, hv, wholeParity } from './hamming.js';
 import { createGrid } from './grid.js';
 import { createChecks } from './panels.js';
-import { $, renderVerdict, showError, vec } from './ui.js';
+import { $, renderVerdict, showError, vec, limitFlips, TOO_MANY } from './ui.js';
 
 const START = parseBits('0011 1010 0010 1001'); // one error at bit 10
+const SENT = START.map((x, k) => (k === 10 ? x ^ 1 : x));
 
-const grid = createGrid($('#hero-grid'), { bits: START, size: 'md', clickable: true, label: 'A 16-bit block. Tap a bit to flip it.' });
+const grid = createGrid($('#hero-grid'), { bits: START, size: 'md', clickable: true, label: 'A 16-bit block. Tap a bit to flip it.', onClick: limitFlips(() => SENT, () => { box.textContent = TOO_MANY; }) });
 const checks = createChecks($('#hero-checks'), grid);
 const box = $('#hero-verdict');
 const math = $('#hero-hv');

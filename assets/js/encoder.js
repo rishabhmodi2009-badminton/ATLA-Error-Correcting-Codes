@@ -4,7 +4,7 @@ import {
   randomPositions, parseBits, listPositions, textToBits, bitsToText, chunk,
 } from './hamming.js';
 import { createGrid } from './grid.js';
-import { $, $$, el, renderVerdict, showError, diff, vec } from './ui.js';
+import { $, $$, el, renderVerdict, showError, diff, vec, limitFlips, TOO_MANY } from './ui.js';
 
 const NOTES_MSG = '00110001110';
 const ORDER = [1, 2, 4, 8, 0];
@@ -116,7 +116,7 @@ $('#step-reset').addEventListener('click', () => setStep(0));
 $('#s3-all').addEventListener('click', () => setStep(ORDER.length));
 
 /* ---------- step 3: noise ---------- */
-const rxGrid = createGrid($('#rx-grid'), { bits: sent, size: 'md', clickable: true, label: 'The received block. Tap a bit to flip it.' });
+const rxGrid = createGrid($('#rx-grid'), { bits: sent, size: 'md', clickable: true, label: 'The received block. Tap a bit to flip it.', onClick: limitFlips(() => sent, () => { $('#rx-note').textContent = TOO_MANY; }) });
 let built = false;
 
 function setBuilt(on) {
@@ -177,9 +177,7 @@ function decode(bits) {
   $('#dec-cmp').innerHTML = `<span>Original message</span>${bitsSpan(msg, msg)}<span>${r.type === 'double' ? 'Received bits (not used)' : 'Recovered message'}</span>${bitsSpan(got, msg)}`;
   let note;
   if (r.type === 'double') note = 'The receiver does not trust this block, so it throws it away and asks for it again. Nothing wrong gets through.';
-  else if (wrong === 0) note = 'The recovered message matches the original.';
-  else if (r.type === 'none') note = `The flips turned the block into a different valid block, so the receiver sees no error and accepts ${wrong} wrong message ${wrong === 1 ? 'bit' : 'bits'} (underlined).`;
-  else note = `${wrong} message ${wrong === 1 ? 'bit is' : 'bits are'} wrong (underlined). Too many flips fooled the receiver: it "fixed" the wrong bit.`;
+  else note = 'The recovered message matches the original.';
   $('#dec-note').textContent = note;
 }
 
