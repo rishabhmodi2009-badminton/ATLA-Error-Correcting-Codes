@@ -1,5 +1,5 @@
 // Small helpers shared by the page scripts.
-import { diagnose, covered, H, H_LABELS, SIZE } from './hamming.js';
+import { diagnose, covered } from './hamming.js';
 import { verdict } from './panels.js';
 
 export const $ = (sel, root = document) => root.querySelector(sel);
@@ -67,17 +67,6 @@ export function limitFlips(getBase, onBlocked) {
   };
 }
 
-/** A row of plain bit tiles. items: [{ v, cls }] or numbers. */
-export function bitRow(items, { label = 'Bits' } = {}) {
-  const row = el('div', { class: 'bit-row', role: 'img', 'aria-label': label });
-  items.forEach((it) => {
-    if (it === '|') { row.append(el('span', { class: 'sep' })); return; }
-    const o = typeof it === 'object' ? it : { v: it };
-    row.append(el('span', { class: `bit ${o.cls || ''}`.trim(), text: String(o.v) }));
-  });
-  return row;
-}
-
 /** Cells 0..size-1, 16 per row, showing which positions parity bit p checks. */
 export function patternStrip(size, p, { reveal = true } = {}) {
   const strip = el('div', { class: 'strip', role: 'img' });
@@ -116,26 +105,6 @@ export function rangeText(list) {
     if (last && k === last[1] + 1) last[1] = k; else runs.push([k, k]);
   });
   return runs.map(([a, b]) => (a === b ? `${a}` : b === a + 1 ? `${a}, ${b}` : `${a} to ${b}`)).join(', ');
-}
-
-/** The parity-check matrix H on its own (no v row). cols: columns to shade. */
-export function staticH(container, { cols = [] } = {}) {
-  const scroller = el('div', { class: 'hv-scroll' });
-  const table = el('div', { class: 'hv-table hv-plain', role: 'table', 'aria-label': 'The parity-check matrix H' });
-  table.style.setProperty('--cols', SIZE);
-  table.append(el('div', { class: 'hv-label hv-head' }));
-  for (let k = 0; k < SIZE; k++) table.append(el('div', { class: 'hv-idx', text: String(k) }));
-  H.forEach((row, r) => {
-    table.append(el('div', { class: 'hv-label', text: H_LABELS[r] }));
-    row.forEach((h, k) => table.append(el('div', { class: `hv-cell${h ? ' is-one' : ''}${cols.includes(k) ? ' is-col' : ''}`, text: String(h) })));
-  });
-  const br = el('div', { class: 'mat-br', 'aria-hidden': 'true' });
-  br.style.gridColumn = '2 / span 16';
-  br.style.gridRow = '2 / span 4';
-  table.append(br);
-  scroller.append(table);
-  container.append(scroller);
-  return table;
 }
 
 /** A column vector like [1, 0, 1, 0] drawn with brackets. */

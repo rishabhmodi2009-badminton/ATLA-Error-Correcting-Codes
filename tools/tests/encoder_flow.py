@@ -18,8 +18,6 @@ with server(), browser() as b:
         print(w, 'step4 verdict:', pg.inner_text('#dec-verdict'), '|', pg.inner_text('#dec-note'))
         pg.click('[data-noise="2"]'); pg.wait_for_timeout(400)
         print(w, '2 flips:', pg.inner_text('#dec-verdict')[:60], '|', pg.inner_text('#dec-note'))
-        pg.click('[data-noise="3"]'); pg.wait_for_timeout(400)
-        print(w, '3 flips:', pg.inner_text('#dec-verdict')[:60], '|', pg.inner_text('#dec-note'))
         pg.locator('section:has(#dec-verdict)').screenshot(path=f'{SHOTS}/encoder-step4-3flips-{w}.png')
         pg.click('#word-noise button[data-n="2"]'); pg.wait_for_timeout(200)
         pg.locator('section:has(#word-form)').screenshot(path=f'{SHOTS}/encoder-word2-{w}.png')

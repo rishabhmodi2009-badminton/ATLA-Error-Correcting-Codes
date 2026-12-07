@@ -11,9 +11,10 @@ PAGES = {
  'answers.html': ('Lesson Material and Answers | Hamming Codes', 'Answer keys, the final quiz and the notes packet for the Error-Correcting Codes lesson.', None),
 }
 ROLE = lambda k: 'z' if k==0 else 'p' if k in (1,2,4,8) else 'd'
-FAVCOL = {'z':'#b97d00','p':'#138a62','d':'#c3cad8'}
+FAVCOL = {'z':'#f5c518','p':'#22c55e','d':'#c3cad8'}
+LOGOCOL = {**FAVCOL, 'd':'#36425f'}
 LOGO = '<svg viewBox="0 0 26 26" aria-hidden="true" class="logo"><g>' + ''.join(
-  f'<rect x="{1+(k%4)*6.25}" y="{1+(k//4)*6.25}" width="5.25" height="5.25" rx="1.3" class="lg-{ROLE(k)}" fill="{FAVCOL[ROLE(k)]}"/>' for k in range(16)) + '</g></svg>'
+  f'<rect x="{1+(k%4)*6.25}" y="{1+(k//4)*6.25}" width="5.25" height="5.25" rx="1.3" fill="{LOGOCOL[ROLE(k)]}"/>' for k in range(16)) + '</g></svg>'
 FAV = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26"><g>' + ''.join(
   f'<rect x="{1+(k%4)*6.25}" y="{1+(k//4)*6.25}" width="5.25" height="5.25" rx="1.3" fill="{FAVCOL[ROLE(k)]}"/>' for k in range(16)) + '</g></svg>'
 def page(fname, body):
@@ -21,7 +22,7 @@ def page(fname, body):
     script = f'  <script type="module" src="assets/js/{js}"></script>\n' if js else ''
     nav = '\n'.join(f'        <a href="{h}"{" aria-current=\"page\"" if h==fname else ""}>{t}</a>' for h,t in NAV if h!='index.html')
     return f'''<!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,7 +33,7 @@ def page(fname, body):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=17">
+  <link rel="stylesheet" href="assets/css/style.css?v=18">
 {script}</head>
 <body>
   <header class="site-head">
@@ -48,7 +49,6 @@ def page(fname, body):
     <div class="wrap">
       <p>Made by Vihaan, Rishabh and HJ for the Advanced Topics: Linear Algebra masterclass. The idea of the 4 questions follows 3Blue1Brown's <a href="https://www.youtube.com/watch?v=X8jsijhllIA">How to send a self-correcting message (Hamming codes)</a>.</p>
       <p>Questions? Email <a href="mailto:modi48775@sas.edu.sg">modi48775@sas.edu.sg</a>.</p>
-      <p><a href="answers.html">Lesson material and answers</a></p>
     </div>
   </footer>
 </body>

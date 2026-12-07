@@ -13,8 +13,6 @@ export const QUESTIONS = [
   { id: 'Q4', bit: 8, mask: 8, part: 'bottom half' },
 ];
 
-export const rowOf = (k) => k >> 2;
-export const colOf = (k) => k & 3;
 export const role = (k) => (k === 0 ? 'zero' : PARITY.includes(k) ? 'parity' : 'data');
 
 /** Positions a question (or any parity bit p) checks inside a block of `size` bits. */
